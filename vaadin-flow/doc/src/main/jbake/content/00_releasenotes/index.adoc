@@ -27,6 +27,8 @@
 
 === Version {vlinkki}
 
+=== Version 2.9.16
+
 The following versions have been updated:
 
 [cols="a,a,a"]
