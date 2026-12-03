@@ -28,7 +28,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                withMaven(maven: 'maven 3.9', jdk: 'OpenJDK 21', publisherStrategy: 'EXPLICIT') {
+                withMaven(maven: 'maven 3.10', jdk: 'OpenJDK 21', publisherStrategy: 'EXPLICIT') {
                     sh 'mvn -U -T 6 \
                             -P production \
                             -pl "!vaadin-flow/doc" \
@@ -73,7 +73,7 @@ pipeline {
         stage('UI Test') {
             steps {
                 withChrome('117') {
-                    withMaven(maven: 'maven 3.9', jdk: 'OpenJDK 21', publisherStrategy: 'EXPLICIT') {
+                    withMaven(maven: 'maven 3.10', jdk: 'OpenJDK 21', publisherStrategy: 'EXPLICIT') {
                         sh 'mvn -f vaadin-flow/samples/test-playground/uitest/pom.xml test \
                             -Dmaven.test.failure.ignore=true -Dsurefire.rerunFailingTestsCount=3'
                     }
