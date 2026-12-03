@@ -122,11 +122,25 @@ The following versions have been updated:
 |===
 | Dependency                    | New version                                                                        | Previous version
 
+| Vaadin                        | 25.3.7 (link:https://github.com/vaadin/platform/releases/tag/25.3.7[Release Notes]) | 25.3.4
 | Faktor-IPS                    | 27.1.0.a20261113-01 (link:https://doc.faktorzehn.org/faktor-ips/27.1.0-a20261117-01/01_releasenotes/index.html[Release Notes]) | 27.1.0.a20261013-01
 | Apache Commons Lang 3         | 3.22.0 (link:https://commons.apache.org/proper/commons-lang/changes.html#a3.22.0[Release Notes]) | 3.21.0
 | Spring Boot compatibility tested for | 4.2.0 (link:https://github.com/spring-projects/spring-boot/releases/tag/v4.2.0[Release Notes]) | 4.1.2
 | Spring Framework | 7.1.0 (link:https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.0-Release-Notes[Release Notes]) | 7.0.10
+| Karibu                        | 2.8.0 (link:https://github.com/mvysny/karibu-testing/releases/tag/2.8.0[Release Notes]) | 2.7.3
 |===
+
+The update to Vaadin 25.3.7 includes a style adjustment of `vaadin-checkbox`.
+As a result, the position of the required indicator of checkboxes may change slightly.
+
+==== Testing
+
+* *Clickable area of Vaadin checkboxes* +
+Vaadin 25.3.6 and 25.3.7 changed the clickable area of `vaadin-checkbox` in the Lumo theme (link:https://github.com/vaadin/web-components/pull/13401[#13401], link:https://github.com/vaadin/web-components/pull/13449[#13449]).
+The checkbox input stays compact and the label stretches to fill the remaining space.
+Browser tests (e.g. Playwright) that click the center of a `vaadin-checkbox` may therefore hit a different element than before, for example if the checkbox is wider than its label.
+In such cases the click may not toggle the checkbox.
+Click the label or the input of the checkbox instead.
 
 ==== Bugfixes
 

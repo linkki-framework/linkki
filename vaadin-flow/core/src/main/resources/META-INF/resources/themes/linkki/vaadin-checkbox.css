@@ -5,10 +5,6 @@ html {
 vaadin-form-item[required] > vaadin-checkbox::part(required-indicator) {
     opacity: 0;
 }
-vaadin-checkbox::part(required-indicator) {
-    font-size: var(--lumo-font-size-s);
-    top: var(--lumo-space-s);
-}
 
 vaadin-checkbox:not([disabled]):not([readonly]),
 vaadin-checkbox:not([disabled]):not([readonly]) label {
