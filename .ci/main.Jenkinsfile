@@ -17,7 +17,7 @@ pipeline {
 
     tools {
         jdk 'OpenJDK 21'
-        maven 'maven 3.9'
+        maven 'maven 3.10'
     }
 
     options {

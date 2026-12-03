@@ -7,7 +7,7 @@ pipeline {
         stage('Build') {
             steps {
                 dir('landing-page') {
-                    withMaven(maven: 'maven 3.9', jdk: 'OpenJDK 21', publisherStrategy: 'EXPLICIT') {
+                    withMaven(maven: 'maven 3.10', jdk: 'OpenJDK 21', publisherStrategy: 'EXPLICIT') {
                         sh 'mvn clean package'
                     }
                 }
@@ -17,7 +17,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 dir('landing-page') {
-                    withMaven(maven: 'maven 3.9', jdk: 'OpenJDK 21') {
+                    withMaven(maven: 'maven 3.10', jdk: 'OpenJDK 21') {
                         uploadDocumentation project: 'linkki-landing-page', folder: 'html'
                     }
                 }
