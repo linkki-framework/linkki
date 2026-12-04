@@ -15,7 +15,6 @@ package org.linkki.samples.playground.compare;
 
 import static java.nio.file.Files.write;
 
-import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -26,18 +25,15 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.function.Function;
-
 import javax.imageio.ImageIO;
 
 import org.linkki.samples.playground.compare.TestCaseResult.Difference;
-
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.ScreenshotAnimations;
 import com.microsoft.playwright.options.ScreenshotType;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import com.microsoft.playwright.options.WaitUntilState;
-
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 
 /**
@@ -116,7 +112,8 @@ public class PlaywrightHelper {
         var opts = BASE_SCREENSHOT_OPS
                 .setClip(contentOffsetX, contentOffsetY,
                          vp.width - contentOffsetX, vp.height - contentOffsetY);
-        // Move mouse off content to avoid hover state differences; sync scroll position to test page
+        // Move mouse off content to avoid hover state differences; sync scroll position to test
+        // page
         testPage.mouse().move(0, 0);
         referencePage.mouse().move(0, 0);
         syncScroll(testPage, referencePage);
@@ -175,8 +172,8 @@ public class PlaywrightHelper {
                 var c2 = new Color(pixelsB[i]);
                 return "Pixel at (%d,%d) differs: test=#%02x%02x%02x ref=#%02x%02x%02x"
                         .formatted(startX + i % w, startY + i / w,
-                                c1.getRed(), c1.getGreen(), c1.getBlue(),
-                                c2.getRed(), c2.getGreen(), c2.getBlue());
+                                   c1.getRed(), c1.getGreen(), c1.getBlue(),
+                                   c2.getRed(), c2.getGreen(), c2.getBlue());
             }
         return null;
     }
@@ -219,7 +216,8 @@ public class PlaywrightHelper {
 
     private static void syncScroll(Page source, Page target) {
         var scrollTop = ((Number)source.evaluate(
-                "document.getElementById('content-wrapper')?.scrollTop ?? 0")).intValue();
+                                                 "document.getElementById('content-wrapper')?.scrollTop ?? 0"))
+                                                         .intValue();
         setContentScroll(target, scrollTop);
     }
 
@@ -305,14 +303,18 @@ public class PlaywrightHelper {
         return false;
     }
 
-    public static boolean clickCheckboxByLabel(Page page, Function<Page, Locator> rootLocator, String labelText) {
+    /**
+     * Toggles the checkbox with the given label by clicking its input.
+     */
+    public static boolean toggleCheckbox(Page page, Function<Page, Locator> rootLocator, String labelText) {
         try {
-            var checkbox = rootLocator.apply(page)
+            var input = rootLocator.apply(page)
                     .locator("vaadin-checkbox")
-                    .filter(new Locator.FilterOptions().setHasText(labelText)).first();
-            if (!checkbox.isVisible())
+                    .filter(new Locator.FilterOptions().setHasText(labelText))
+                    .locator("input[type=checkbox]").first();
+            if (!input.isVisible())
                 return false;
-            checkbox.click();
+            input.click();
             waitForVaadin(page);
             return true;
         } catch (Exception e) {

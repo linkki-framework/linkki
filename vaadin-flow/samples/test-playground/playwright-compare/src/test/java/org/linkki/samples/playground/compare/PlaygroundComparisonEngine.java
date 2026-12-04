@@ -19,7 +19,6 @@ import static org.linkki.samples.playground.compare.PlaywrightHelper.checkDiffBy
 import static org.linkki.samples.playground.compare.PlaywrightHelper.checkDiffByScreenshot;
 import static org.linkki.samples.playground.compare.PlaywrightHelper.checkDiffByScreenshotFullPage;
 import static org.linkki.samples.playground.compare.PlaywrightHelper.clickButton;
-import static org.linkki.samples.playground.compare.PlaywrightHelper.clickCheckboxByLabel;
 import static org.linkki.samples.playground.compare.PlaywrightHelper.clickTab;
 import static org.linkki.samples.playground.compare.PlaywrightHelper.closeAnyDialog;
 import static org.linkki.samples.playground.compare.PlaywrightHelper.getDifferences;
@@ -27,6 +26,7 @@ import static org.linkki.samples.playground.compare.PlaywrightHelper.getTextCont
 import static org.linkki.samples.playground.compare.PlaywrightHelper.log;
 import static org.linkki.samples.playground.compare.PlaywrightHelper.navigateSafely;
 import static org.linkki.samples.playground.compare.PlaywrightHelper.sanitize;
+import static org.linkki.samples.playground.compare.PlaywrightHelper.toggleCheckbox;
 import static org.linkki.samples.playground.compare.PlaywrightHelper.visibleButtonTexts;
 
 import java.io.IOException;
@@ -43,13 +43,12 @@ import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import org.linkki.samples.playground.compare.TestCaseResult.Difference;
-
 import com.microsoft.playwright.Browser;
-import com.microsoft.playwright.Browser.NewContextOptions;
-import com.microsoft.playwright.BrowserType.LaunchOptions;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.Browser.NewContextOptions;
+import com.microsoft.playwright.BrowserType.LaunchOptions;
 
 /**
  * Orchestrates the comparison of two playground deployments across all TS/TC tabs and theme
@@ -71,10 +70,14 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
     private final Path outputDir;
 
     private final ThreadLocal<Playwright> threadPlaywright = ThreadLocal.withInitial(
-            () -> Playwright.create(new Playwright.CreateOptions()
-                    .setEnv(Map.of("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD", "1"))));
+                                                                                     () -> Playwright
+                                                                                             .create(new Playwright.CreateOptions()
+                                                                                                     .setEnv(Map
+                                                                                                             .of("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD",
+                                                                                                                 "1"))));
     private final ThreadLocal<Browser> threadBrowser = ThreadLocal.withInitial(
-            () -> threadPlaywright.get().chromium().launch(launchOptions()));
+                                                                               () -> threadPlaywright.get().chromium()
+                                                                                       .launch(launchOptions()));
     private final CopyOnWriteArrayList<Playwright> playwrights = new CopyOnWriteArrayList<>();
 
     public PlaygroundComparisonEngine(String testDeploymentUrl, String referenceDeploymentUrl, Path outputDir) {
@@ -108,8 +111,8 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
     }
 
     /**
-     * On Jenkins, the {@code withChrome} step links the selected Chrome to {@code ~/.local/bin/chrome}.
-     * Elsewhere, the system-wide Chrome is used.
+     * On Jenkins, the {@code withChrome} step links the selected Chrome to
+     * {@code ~/.local/bin/chrome}. Elsewhere, the system-wide Chrome is used.
      */
     private static LaunchOptions launchOptions() {
         var options = new LaunchOptions().setHeadless(true);
@@ -216,11 +219,11 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
 
         // Query content offset after first successful navigation — same for all TCs in this TS
         var contentOffsetX = ((Number)testPage.evaluate(
-                "() => document.querySelector('test-case-component[id]')?.getBoundingClientRect().left ?? 0"))
-                .intValue();
+                                                        "() => document.querySelector('test-case-component[id]')?.getBoundingClientRect().left ?? 0"))
+                                                                .intValue();
         var contentOffsetY = ((Number)testPage.evaluate(
-                "() => Math.round(document.querySelector('.linkki-application-header')?.getBoundingClientRect().bottom ?? 0)"))
-                .intValue();
+                                                        "() => Math.round(document.querySelector('.linkki-application-header')?.getBoundingClientRect().bottom ?? 0)"))
+                                                                .intValue();
         log("    contentOffsetX=%d contentOffsetY=%d%n", contentOffsetX, contentOffsetY);
 
         var tcTabsTest = discoverTcTabs(testPage, tsId);
@@ -260,7 +263,8 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
             String tsId,
             String tcId,
             EnumSet<Theme> themes,
-            int contentOffsetX, int contentOffsetY) {
+            int contentOffsetX,
+            int contentOffsetY) {
         log("    %s/%s%n", tsId, tcId);
         var prefix = tsId + "-" + tcId + "-" + sanitize(themes.toString());
 
@@ -270,11 +274,12 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
         PlaywrightHelper.scrollToTop(testPage);
         PlaywrightHelper.scrollToTop(referencePage);
         var viewportDiff = checkDiffByScreenshot(testPage, referencePage, outputDir, prefix + "--initial",
-                                                  contentOffsetX, contentOffsetY);
+                                                 contentOffsetX, contentOffsetY);
         Optional.ofNullable(viewportDiff).ifPresent(differences::add);
         if (viewportDiff == null) {
             Optional.ofNullable(checkDiffByScreenshotFullPage(testPage, referencePage, outputDir, prefix + "--initial",
-                                                              contentOffsetX, contentOffsetY)).ifPresent(differences::add);
+                                                              contentOffsetX, contentOffsetY))
+                    .ifPresent(differences::add);
         }
 
         differences.addAll(interactTabs(testPage, referencePage, prefix, contentOffsetX, contentOffsetY));
@@ -287,7 +292,8 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
     private List<Difference> interactTabs(Page testPage,
             Page referencePage,
             String prefix,
-            int contentOffsetX, int contentOffsetY) {
+            int contentOffsetX,
+            int contentOffsetY) {
         var testTextContent = getTextContent(getTestComponent(testPage), "vaadin-tab");
         var referenceTextContent = getTextContent(getTestComponent(referencePage), "vaadin-tab");
         var differences = new ArrayList<Difference>(getDifferences(testTextContent, referenceTextContent, "Tab"));
@@ -297,9 +303,10 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
             clickTab(referencePage, this::getTestComponent, tabText);
 
             var tabLabel = prefix + "-tab-" + sanitize(tabText);
-            differences.addAll(checkDiffByInnerText(getTestComponent(testPage), getTestComponent(referencePage), tabLabel));
+            differences.addAll(checkDiffByInnerText(getTestComponent(testPage), getTestComponent(referencePage),
+                                                    tabLabel));
             Optional.ofNullable(checkDiffByScreenshot(testPage, referencePage, outputDir,
-                                                       tabLabel, contentOffsetX, contentOffsetY))
+                                                      tabLabel, contentOffsetX, contentOffsetY))
                     .ifPresent(differences::add);
         }
         return differences;
@@ -308,7 +315,8 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
     private List<Difference> interactCheckboxes(Page testPage,
             Page referencePage,
             String prefix,
-            int contentOffsetX, int contentOffsetY) {
+            int contentOffsetX,
+            int contentOffsetY) {
         var testRoot = testPage.locator(TC_CONTENT).last();
         var referenceRoot = referencePage.locator(TC_CONTENT).last();
 
@@ -319,16 +327,16 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
 
         var common = intersection(testTextContent, referenceTextContent);
         for (var label : common) {
-            clickCheckboxByLabel(testPage, this::getTestComponent, label);
-            clickCheckboxByLabel(referencePage, this::getTestComponent, label);
+            toggleCheckbox(testPage, this::getTestComponent, label);
+            toggleCheckbox(referencePage, this::getTestComponent, label);
             Optional.ofNullable(checkDiffByScreenshot(testPage, referencePage, outputDir,
-                                                       prefix + "-chk-" + sanitize(label),
-                                                       contentOffsetX, contentOffsetY))
+                                                      prefix + "-chk-" + sanitize(label),
+                                                      contentOffsetX, contentOffsetY))
                     .ifPresent(differences::add);
 
             // restore
-            clickCheckboxByLabel(testPage, this::getTestComponent, label);
-            clickCheckboxByLabel(referencePage, this::getTestComponent, label);
+            toggleCheckbox(testPage, this::getTestComponent, label);
+            toggleCheckbox(referencePage, this::getTestComponent, label);
         }
 
         return differences;
@@ -340,7 +348,8 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
     private List<Difference> interactButtons(Page testPage,
             Page referencePage,
             String prefix,
-            int contentOffsetX, int contentOffsetY) {
+            int contentOffsetX,
+            int contentOffsetY) {
         var differences = new ArrayList<Difference>();
 
         var buttonsTest = visibleButtonTexts(getTestComponent(testPage));
@@ -359,8 +368,8 @@ public class PlaygroundComparisonEngine implements AutoCloseable {
                     continue;
                 }
                 Optional.ofNullable(checkDiffByScreenshot(testPage, referencePage, outputDir,
-                                                           prefix + "-btn-" + sanitize(buttonText),
-                                                           contentOffsetX, contentOffsetY))
+                                                          prefix + "-btn-" + sanitize(buttonText),
+                                                          contentOffsetX, contentOffsetY))
                         .ifPresent(differences::add);
                 closeAnyDialog(testPage);
                 closeAnyDialog(referencePage);
