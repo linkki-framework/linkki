@@ -128,6 +128,12 @@ The following versions have been updated:
 | Spring Framework | 7.1.0 (link:https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.0-Release-Notes[Release Notes]) | 7.0.10
 |===
 
+==== Bugfixes
+
+// https://faktorzehn.atlassian.net/browse/LIN-5104
+* *Error message in browser console for combobox* +
+The browser console no longer shows an error message when a combobox is used.
+
 === Version 2.11.0-a20261103-01
 
 ==== Version Updates
