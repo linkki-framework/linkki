@@ -13,8 +13,17 @@
  */
 package org.linkki.samples.playground.compare;
 
-import static java.nio.file.Files.write;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.ScreenshotAnimations;
+import com.microsoft.playwright.options.ScreenshotType;
+import com.microsoft.playwright.options.WaitForSelectorState;
+import com.microsoft.playwright.options.WaitUntilState;
+import edu.umd.cs.findbugs.annotations.CheckForNull;
+import org.linkki.samples.playground.compare.TestCaseResult.Difference;
 
+import javax.imageio.ImageIO;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -25,16 +34,8 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.function.Function;
-import javax.imageio.ImageIO;
 
-import org.linkki.samples.playground.compare.TestCaseResult.Difference;
-import com.microsoft.playwright.Locator;
-import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.ScreenshotAnimations;
-import com.microsoft.playwright.options.ScreenshotType;
-import com.microsoft.playwright.options.WaitForSelectorState;
-import com.microsoft.playwright.options.WaitUntilState;
-import edu.umd.cs.findbugs.annotations.CheckForNull;
+import static java.nio.file.Files.write;
 
 /**
  * Low-level Playwright operations used by the comparison engine.
@@ -71,7 +72,9 @@ public class PlaywrightHelper {
             + " && Object.keys(window.Vaadin.Flow.clients).length > 0"
             + " && Object.values(window.Vaadin.Flow.clients).every(c => !c.isActive())";
 
-    /** Polls until Vaadin's Flow clients exist and are all idle. */
+    /**
+     * Polls until Vaadin's Flow clients exist and are all idle.
+     */
     public static void waitForVaadin(Page page) {
         var start = System.currentTimeMillis();
         var deadline = start + NAVIGATION_TIMEOUT_MS;
@@ -103,15 +106,15 @@ public class PlaywrightHelper {
      */
     @CheckForNull
     public static Difference checkDiffByScreenshot(Page testPage,
-            Page referencePage,
-            Path outputDir,
-            String label,
-            int contentOffsetX,
-            int contentOffsetY) {
+                                                   Page referencePage,
+                                                   Path outputDir,
+                                                   String label,
+                                                   int contentOffsetX,
+                                                   int contentOffsetY) {
         var vp = testPage.viewportSize();
         var opts = BASE_SCREENSHOT_OPS
                 .setClip(contentOffsetX, contentOffsetY,
-                         vp.width - contentOffsetX, vp.height - contentOffsetY);
+                        vp.width - contentOffsetX, vp.height - contentOffsetY);
         // Move mouse off content to avoid hover state differences; sync scroll position to test
         // page
         testPage.mouse().move(0, 0);
@@ -130,11 +133,11 @@ public class PlaywrightHelper {
 
     @CheckForNull
     public static Difference checkDiffByScreenshotFullPage(Page testPage,
-            Page referencePage,
-            Path outputDir,
-            String label,
-            int contentOffsetX,
-            int contentOffsetY) {
+                                                           Page referencePage,
+                                                           Path outputDir,
+                                                           String label,
+                                                           int contentOffsetX,
+                                                           int contentOffsetY) {
         var ops = BASE_SCREENSHOT_OPS.setFullPage(true);
         testPage.mouse().move(0, 0);
         referencePage.mouse().move(0, 0);
@@ -172,8 +175,8 @@ public class PlaywrightHelper {
                 var c2 = new Color(pixelsB[i]);
                 return "Pixel at (%d,%d) differs: test=#%02x%02x%02x ref=#%02x%02x%02x"
                         .formatted(startX + i % w, startY + i / w,
-                                   c1.getRed(), c1.getGreen(), c1.getBlue(),
-                                   c2.getRed(), c2.getGreen(), c2.getBlue());
+                                c1.getRed(), c1.getGreen(), c1.getBlue(),
+                                c2.getRed(), c2.getGreen(), c2.getBlue());
             }
         return null;
     }
@@ -215,9 +218,9 @@ public class PlaywrightHelper {
     }
 
     private static void syncScroll(Page source, Page target) {
-        var scrollTop = ((Number)source.evaluate(
-                                                 "document.getElementById('content-wrapper')?.scrollTop ?? 0"))
-                                                         .intValue();
+        var scrollTop = ((Number) source.evaluate(
+                "document.getElementById('content-wrapper')?.scrollTop ?? 0"))
+                .intValue();
         setContentScroll(target, scrollTop);
     }
 
@@ -239,8 +242,8 @@ public class PlaywrightHelper {
      * Returns differences for items present on one side but missing on the other.
      */
     public static List<Difference> getDifferences(List<String> testItems,
-            List<String> referenceItems,
-            String itemLabel) {
+                                                  List<String> referenceItems,
+                                                  String itemLabel) {
         var diffs = new ArrayList<Difference>();
         var onlyTest = new HashSet<>(testItems);
         referenceItems.forEach(onlyTest::remove);
