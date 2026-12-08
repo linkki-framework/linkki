@@ -2,7 +2,7 @@
 
 === Version {vproject}
 
-=== Version 2.8.7
+==== Version Updates
 
 The following versions have been updated:
 
@@ -12,6 +12,8 @@ The following versions have been updated:
 
 | Vaadin | 24.7.20 (link:https://github.com/vaadin/platform/releases/tag/24.7.20[Release Notes]) | 24.7.19
 |===
+
+=== Version 2.8.7
 
 ==== Version Updates
 
