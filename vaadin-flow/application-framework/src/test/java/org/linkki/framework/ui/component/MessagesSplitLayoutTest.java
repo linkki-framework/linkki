@@ -17,13 +17,13 @@ package org.linkki.framework.ui.component;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.not;
 import static org.linkki.core.ui.test.ComponentConditions.visible;
-import static org.linkki.core.ui.test.KaribuUtils.getTextContent;
+import static org.linkki.core.ui.test.UiTestUtils.getTextContent;
 
 import org.junit.jupiter.api.Test;
 import org.linkki.core.binding.validation.message.Message;
 import org.linkki.core.binding.validation.message.MessageList;
 import org.linkki.core.ui.test.ComponentTreeRepresentation;
-import org.linkki.core.ui.test.KaribuUtils.Grids;
+import org.linkki.core.ui.test.UiTestUtils.Grids;
 
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.splitlayout.SplitLayout;

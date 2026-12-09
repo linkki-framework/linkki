@@ -48,6 +48,32 @@ class HasBrowserConfirmationTest {
         _assertOne(OkCancelDialog.class);
     }
 
+    @Test
+    void testEnableBrowserConfirmation_SchedulesJavaScriptInvocation() {
+        var view = (TestView)UI.getCurrent().getCurrentView();
+        UI.getCurrent().getInternals().dumpPendingJavaScriptInvocations();
+
+        view.enableBrowserConfirmation();
+
+        assertThat(UI.getCurrent().getInternals().dumpPendingJavaScriptInvocations())
+                .singleElement()
+                .satisfies(invocation -> assertThat(invocation.getInvocation().getExpression())
+                        .contains("enableOnbeforeunloadConfirmation"));
+    }
+
+    @Test
+    void testDisableBrowserConfirmation_SchedulesJavaScriptInvocation() {
+        var view = (TestView)UI.getCurrent().getCurrentView();
+        UI.getCurrent().getInternals().dumpPendingJavaScriptInvocations();
+
+        view.disableBrowserConfirmation();
+
+        assertThat(UI.getCurrent().getInternals().dumpPendingJavaScriptInvocations())
+                .singleElement()
+                .satisfies(invocation -> assertThat(invocation.getInvocation().getExpression())
+                        .contains("disableOnbeforeunloadConfirmation"));
+    }
+
     @Route("")
     public static class TestView extends Div implements HasBrowserConfirmation {
 

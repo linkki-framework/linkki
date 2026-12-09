@@ -53,7 +53,7 @@ class TC007IpsPropertyDispatcherAvailableValuesTest extends PlaygroundUiTest {
 
         assertTrue(dialog.isOpen());
 
-        ComboBoxElement comboBox = section.$(ComboBoxElement.class).id("emptyStringValueSet");
+        ComboBoxElement comboBox = dialog.$(ComboBoxElement.class).id("emptyStringValueSet");
         assertThat(comboBox.getOptions()).isEmpty();
 
         dialog.clickOnCancel();

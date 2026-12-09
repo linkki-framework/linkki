@@ -37,7 +37,7 @@ import org.linkki.core.ui.element.annotation.UILabel;
 import org.linkki.core.ui.element.annotation.UITextArea;
 import org.linkki.core.ui.element.annotation.UITextField;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.combobox.ComboBox;
@@ -62,7 +62,7 @@ class DynamicFieldBindingTest {
         assertThat(txt.getValue(), is(value));
 
         String newValue = "new value";
-        KaribuUtils.Fields.setValue(txt, newValue);
+        UiTestUtils.Fields.setValue(txt, newValue);
         assertThat(pmo.model.paymentMethod, is(newValue));
 
         pmo.model.paymentMethod = null;
@@ -89,7 +89,7 @@ class DynamicFieldBindingTest {
         assertThat(cb.getValue(), is(value));
 
         String newValue = "annual";
-        KaribuUtils.Fields.setValue(cb, newValue);
+        UiTestUtils.Fields.setValue(cb, newValue);
         assertThat(pmo.model.paymentMethod, is(newValue));
 
         pmo.model.paymentMethod = null;

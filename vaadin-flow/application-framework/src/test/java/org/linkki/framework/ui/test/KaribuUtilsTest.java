@@ -26,6 +26,7 @@ import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.textfield.TextField;
 
 @ExtendWith(KaribuUIExtension.class)
+@SuppressWarnings("deprecation")
 class KaribuUtilsTest {
 
     @Test

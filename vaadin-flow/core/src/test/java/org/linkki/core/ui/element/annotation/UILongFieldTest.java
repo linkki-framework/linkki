@@ -24,7 +24,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.linkki.core.pmo.ModelObject;
 import org.linkki.core.ui.layout.annotation.UISection;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 
 import java.util.Locale;
 
@@ -35,7 +35,7 @@ public class UILongFieldTest {
     void testSetValue_WithPrimitiveLongInModelObject() {
         TextField textField = createLongTextField(new TestModelObjectWithPrimitiveLong());
         Assertions.assertDoesNotThrow(() -> {
-            KaribuUtils.Fields.setValue(textField, "0");
+            UiTestUtils.Fields.setValue(textField, "0");
         });
     }
 
@@ -44,8 +44,8 @@ public class UILongFieldTest {
         TextField textField = createLongTextField(new TestModelObjectWithObjectLong());
 
         Assertions.assertDoesNotThrow(() -> {
-            KaribuUtils.Fields.setValue(textField, "");
-            KaribuUtils.Fields.setValue(textField, "0");
+            UiTestUtils.Fields.setValue(textField, "");
+            UiTestUtils.Fields.setValue(textField, "0");
         });
     }
 
@@ -54,7 +54,7 @@ public class UILongFieldTest {
         UI.getCurrent().setLocale(Locale.GERMAN);
         TextField textField = createLongTextField(new TestModelObjectWithPrimitiveLong());
 
-        KaribuUtils.Fields.setValue(textField, "10987654321");
+        UiTestUtils.Fields.setValue(textField, "10987654321");
 
         assertThat(textField.getValue()).isEqualTo("10.987.654.321");
     }
@@ -64,7 +64,7 @@ public class UILongFieldTest {
         UI.getCurrent().setLocale(Locale.ENGLISH);
         TextField textField = createLongTextField(new TestModelObjectWithPrimitiveLong());
 
-        KaribuUtils.Fields.setValue(textField, "10987654321");
+        UiTestUtils.Fields.setValue(textField, "10987654321");
 
         assertThat(textField.getValue()).isEqualTo("10,987,654,321");
     }
@@ -74,7 +74,7 @@ public class UILongFieldTest {
         UI.getCurrent().setLocale(Locale.GERMAN);
         TextField textField = createLongTextField(new TestModelObjectWithObjectLong());
 
-        KaribuUtils.Fields.setValue(textField, "12345678910");
+        UiTestUtils.Fields.setValue(textField, "12345678910");
 
         assertThat(textField.getValue()).isEqualTo("12.345.678.910");
     }
@@ -84,7 +84,7 @@ public class UILongFieldTest {
         UI.getCurrent().setLocale(Locale.ENGLISH);
         TextField textField = createLongTextField(new TestModelObjectWithObjectLong());
 
-        KaribuUtils.Fields.setValue(textField, "12345678910");
+        UiTestUtils.Fields.setValue(textField, "12345678910");
 
         assertThat(textField.getValue()).isEqualTo("12,345,678,910");
     }

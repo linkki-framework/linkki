@@ -29,7 +29,7 @@ import org.linkki.core.defaults.ui.aspects.types.TooltipType;
 import org.linkki.core.defaults.ui.aspects.types.VisibleType;
 import org.linkki.core.ui.element.annotation.UIDateTimeFieldIntegrationTest.DateTimeFieldTestPmo;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils.Fields;
+import org.linkki.core.ui.test.UiTestUtils.Fields;
 import org.linkki.util.TwoDigitYearUtil;
 
 import com.vaadin.flow.component.datepicker.DatePicker;

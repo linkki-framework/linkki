@@ -27,7 +27,7 @@ import org.linkki.core.defaults.ui.aspects.types.TooltipType;
 import org.linkki.core.defaults.ui.aspects.types.VisibleType;
 import org.linkki.core.ui.element.annotation.UITimeFieldIntegrationTest.TimeFieldTestPmo;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils.Fields;
+import org.linkki.core.ui.test.UiTestUtils.Fields;
 
 import com.vaadin.flow.component.timepicker.TimePicker;
 

@@ -34,7 +34,7 @@ import org.linkki.core.defaults.ui.aspects.types.VisibleType;
 import org.linkki.core.defaults.ui.element.ItemCaptionProvider;
 import org.linkki.core.ui.element.annotation.UIYesNoComboBoxIntegrationTest.YesNoComboBoxTestPmo;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.ui.wrapper.NoLabelComponentWrapper;
 import org.linkki.core.uicreation.UiCreator;
 
@@ -56,10 +56,10 @@ class UIYesNoComboBoxIntegrationTest
     void testNullSelection() {
         ComboBox<Boolean> comboBox = getDynamicComponent();
 
-        KaribuUtils.Fields.setValue(comboBox, (Boolean)null);
+        UiTestUtils.Fields.setValue(comboBox, (Boolean)null);
         assertThat(getDefaultModelObject().value, is(nullValue()));
 
-        KaribuUtils.Fields.setValue(comboBox, false);
+        UiTestUtils.Fields.setValue(comboBox, false);
 
         getDefaultModelObject().value = true;
         modelChanged();
@@ -101,7 +101,7 @@ class UIYesNoComboBoxIntegrationTest
         modelChanged();
         assertThat(comboBox.getValue(), is(true));
 
-        KaribuUtils.Fields.setValue(comboBox, false);
+        UiTestUtils.Fields.setValue(comboBox, false);
         assertThat(getDefaultModelObject().getValue(), is(false));
     }
 
@@ -112,10 +112,10 @@ class UIYesNoComboBoxIntegrationTest
         modelChanged();
         assertThat(comboBox.isRequiredIndicatorVisible(), is(true));
 
-        KaribuUtils.Fields.setValue(comboBox, true);
+        UiTestUtils.Fields.setValue(comboBox, true);
         assertThat(getDefaultModelObject().getValue(), is(true));
 
-        KaribuUtils.Fields.setValue(comboBox, (Boolean)null);
+        UiTestUtils.Fields.setValue(comboBox, (Boolean)null);
         assertThat(getDefaultModelObject().getValue(), is(nullValue()));
     }
 

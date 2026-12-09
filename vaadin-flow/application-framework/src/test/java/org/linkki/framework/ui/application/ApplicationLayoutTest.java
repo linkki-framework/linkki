@@ -27,7 +27,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.linkki.core.ui.converters.LinkkiConverterRegistry;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.framework.ui.application.menu.ApplicationMenuItemDefinition;
 import org.linkki.framework.ui.dialogs.ConfirmationDialog;
 import org.linkki.util.Sequence;
@@ -110,12 +110,12 @@ class ApplicationLayoutTest {
         _click(_get(applicationLayout, MenuItem.class, spec -> spec.withId("appmenu-info")));
 
         _assertOne(Dialog.class);
-        var dialogContent = KaribuUtils.getComponentTree(_get(Dialog.class));
+        var dialogContent = UiTestUtils.getComponentTree(_get(Dialog.class));
         assertThat(dialogContent)
                 .contains(config.getApplicationInfo().getApplicationName())
                 .contains(config.getApplicationInfo().getApplicationVersion())
                 .contains(config.getApplicationInfo().getApplicationDescription());
-        KaribuUtils.Dialogs.clickOkButton();
+        UiTestUtils.Dialogs.clickOkButton();
 
         _assertOne(applicationLayout, MenuItem.class, spec -> spec.withId("id1"));
         _assertOne(applicationLayout, MenuItem.class, spec -> spec.withId("id2"));
@@ -126,7 +126,7 @@ class ApplicationLayoutTest {
                         .isInstanceOf(CustomConverter.class);
         VaadinSession.getCurrent().getErrorHandler().error(new ErrorEvent(new Throwable()));
         _assertOne(Dialog.class);
-        var errorDialogContent = KaribuUtils.getComponentTree(_get(Dialog.class));
+        var errorDialogContent = UiTestUtils.getComponentTree(_get(Dialog.class));
         assertThat(errorDialogContent).contains("custom");
     }
 

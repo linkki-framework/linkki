@@ -29,7 +29,7 @@ import org.linkki.core.defaults.ui.aspects.types.RequiredType;
 import org.linkki.core.defaults.ui.aspects.types.VisibleType;
 import org.linkki.core.pmo.ModelObject;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.radiobutton.RadioButtonGroup;
@@ -87,7 +87,7 @@ class UICustomFieldTest {
         pmo.enabled = true;
         pmo.visible = true;
         bindingContext.modelChanged();
-        KaribuUtils.Fields.setValue(optionGroup, newValue);
+        UiTestUtils.Fields.setValue(optionGroup, newValue);
 
         assertThat(modelObject.getProperty(), is(newValue));
     }

@@ -218,6 +218,14 @@ class LinkkiSectionTest {
     }
 
     @Test
+    void testGetHeaderComponents_IgnoresChildrenWithoutSlot() {
+        LinkkiSection section = new LinkkiSection("Caption");
+        section.getElement().appendChild(new Div().getElement());
+
+        assertThat(section.getHeaderComponents()).hasSize(1);
+    }
+
+    @Test
     void testAddHeaderComponent_ComponentShouldBeAddedBeforeCloseButton() {
         LinkkiSection section = new LinkkiSection("Caption");
 

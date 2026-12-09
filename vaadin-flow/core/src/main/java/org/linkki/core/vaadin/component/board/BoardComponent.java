@@ -88,7 +88,7 @@ public class BoardComponent extends HtmlComponent implements HasTheme {
 
     private Optional<Component> getHeader() {
         return getChildren()
-                .filter(c -> c.getElement().getAttribute(ATTR_SLOT).equals(SLOT_HEADER))
+                .filter(c -> SLOT_HEADER.equals(c.getElement().getAttribute(ATTR_SLOT)))
                 .findFirst();
     }
 

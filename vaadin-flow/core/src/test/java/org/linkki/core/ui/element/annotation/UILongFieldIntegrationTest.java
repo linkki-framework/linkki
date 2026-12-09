@@ -26,7 +26,7 @@ import org.linkki.core.defaults.ui.aspects.types.TooltipType;
 import org.linkki.core.ui.aspects.annotation.BindVisible;
 import org.linkki.core.ui.element.annotation.UILongFieldIntegrationTest.LongFieldTestPmo;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.uiframework.UiFramework;
 
 import java.text.DecimalFormat;
@@ -57,7 +57,7 @@ public class UILongFieldIntegrationTest extends FieldAnnotationIntegrationTest<T
         assertThat(textField.getMaxLength()).isEqualTo(MAX_LENGTH);
         assertThat(textField.getValue()).isEqualTo(formatter.format(0));
 
-        KaribuUtils.Fields.setValue(textField, formatter.format(1));
+        UiTestUtils.Fields.setValue(textField, formatter.format(1));
         assertThat(object.getValue()).isEqualTo(1L);
 
         object.setValue(2000000L);
@@ -71,10 +71,10 @@ public class UILongFieldIntegrationTest extends FieldAnnotationIntegrationTest<T
 
         TestModelObjectWithPrimitiveLong object = new TestModelObjectWithPrimitiveLong();
         TextField textField = createFirstComponent(object);
-        KaribuUtils.Fields.setValue(textField, formatter.format(1));
+        UiTestUtils.Fields.setValue(textField, formatter.format(1));
         assertThat(textField.getValue()).isEqualTo(formatter.format(1));
 
-        KaribuUtils.Fields.setValue(textField, "");
+        UiTestUtils.Fields.setValue(textField, "");
 
         assertThat(textField.getValue()).isEqualTo(formatter.format(1));
 
@@ -88,14 +88,14 @@ public class UILongFieldIntegrationTest extends FieldAnnotationIntegrationTest<T
 
         assertThat(textField.getValue()).isBlank();
 
-        KaribuUtils.Fields.setValue(textField, formatter.format(1));
+        UiTestUtils.Fields.setValue(textField, formatter.format(1));
         assertThat(object.getValue()).isEqualTo(1L);
 
         object.setValue(100L);
         getBindingContext().modelChanged();
         assertThat(textField.getValue()).isEqualTo(formatter.format(100));
 
-        KaribuUtils.Fields.setValue(textField, textField.getEmptyValue());
+        UiTestUtils.Fields.setValue(textField, textField.getEmptyValue());
         assertThat(getDefaultModelObject().getValue()).isNull();
     }
 
@@ -108,10 +108,10 @@ public class UILongFieldIntegrationTest extends FieldAnnotationIntegrationTest<T
         modelChanged();
         assertThat(textField.isRequiredIndicatorVisible()).isTrue();
 
-        KaribuUtils.Fields.setValue(textField, formatter.format(1));
+        UiTestUtils.Fields.setValue(textField, formatter.format(1));
         assertThat(getDefaultModelObject().getValue()).isEqualTo(1L);
 
-        KaribuUtils.Fields.setValue(textField, textField.getEmptyValue());
+        UiTestUtils.Fields.setValue(textField, textField.getEmptyValue());
         assertThat(getDefaultModelObject().getValue()).isNull();
 
     }

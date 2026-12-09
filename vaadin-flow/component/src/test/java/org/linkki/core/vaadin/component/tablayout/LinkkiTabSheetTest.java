@@ -102,6 +102,16 @@ class LinkkiTabSheetTest {
     }
 
     @Test
+    void testGetDescription_WithoutDescription() {
+        LinkkiTabSheet tabSheet = LinkkiTabSheet
+                .builder("id")
+                .content(() -> new Span("content"))
+                .build();
+
+        assertThat(tabSheet.getDescription(), is(""));
+    }
+
+    @Test
     void testBuilder_WithDescription() {
         LinkkiTabSheet tabSheet = LinkkiTabSheet
                 .builder("id")

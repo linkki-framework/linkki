@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.linkki.core.binding.validation.message.Message;
 import org.linkki.core.binding.validation.message.MessageList;
 import org.linkki.core.ui.test.ComponentTreeRepresentation;
-import org.linkki.core.ui.test.KaribuUtils.Grids;
+import org.linkki.core.ui.test.UiTestUtils.Grids;
 
 class MessagesPanelTest {
 

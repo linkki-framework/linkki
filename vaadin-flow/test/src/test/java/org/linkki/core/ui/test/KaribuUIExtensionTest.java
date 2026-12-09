@@ -213,7 +213,7 @@ public class KaribuUIExtensionTest {
         void testLocale() {
             assertThat(UI.getCurrent().getLocale()).isEqualTo(Locale.CHINESE);
 
-            KaribuUtils.UI.refresh();
+            UiTestUtils.UI.refresh();
 
             assertThat(UI.getCurrent().getLocale()).isEqualTo(Locale.CHINESE);
         }
@@ -232,7 +232,7 @@ public class KaribuUIExtensionTest {
                     .as("locale should set before test execution")
                     .isEqualTo(Locale.GERMAN);
 
-            KaribuUtils.UI.refresh();
+            UiTestUtils.UI.refresh();
 
             assertThat(UI.getCurrent().getLocale())
                     .as("locale should be set again upon refresh")
@@ -251,7 +251,7 @@ public class KaribuUIExtensionTest {
         void testLocale() {
             assertThat(UI.getCurrent().getLocale()).isEqualTo(Locale.ENGLISH);
 
-            KaribuUtils.UI.refresh();
+            UiTestUtils.UI.refresh();
 
             assertThat(UI.getCurrent().getLocale()).isEqualTo(Locale.ENGLISH);
         }

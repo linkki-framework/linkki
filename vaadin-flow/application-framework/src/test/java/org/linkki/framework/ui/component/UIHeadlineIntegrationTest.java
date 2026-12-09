@@ -26,7 +26,7 @@ import org.linkki.core.ui.element.annotation.UIButton;
 import org.linkki.core.ui.element.annotation.UILabel;
 import org.linkki.core.ui.layout.annotation.UICssLayout;
 import org.linkki.core.ui.layout.annotation.UIHorizontalLayout;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.util.handler.Handler;
 
 import com.vaadin.flow.component.button.Button;
@@ -53,17 +53,17 @@ class UIHeadlineIntegrationTest {
 
         var headline = VaadinUiCreator.createComponent(pmo, bindingContext);
 
-        assertThat(KaribuUtils.getTextContent(headline)).contains("initial");
+        assertThat(UiTestUtils.getTextContent(headline)).contains("initial");
 
         pmo.setTitle("new");
         bindingContext.modelChanged();
 
-        assertThat(KaribuUtils.getTextContent(headline)).contains("new");
+        assertThat(UiTestUtils.getTextContent(headline)).contains("new");
 
         pmo.setTitle(null);
         bindingContext.modelChanged();
 
-        assertThat(KaribuUtils.getTextContent(headline))
+        assertThat(UiTestUtils.getTextContent(headline))
                 .doesNotContain("new")
                 .doesNotContain("null");
     }
@@ -80,20 +80,20 @@ class UIHeadlineIntegrationTest {
         var headline = _get(container, Headline.class);
         var headlineButton = _get(headline, Button.class);
         var containerButton = _get(container, Button.class, s -> s.withId("updateHeadline"));
-        assertThat(KaribuUtils.getTextContent(container)).contains("HeadlineButtonCounter: 0");
-        assertThat(KaribuUtils.getTextContent(container)).contains("initial");
+        assertThat(UiTestUtils.getTextContent(container)).contains("HeadlineButtonCounter: 0");
+        assertThat(UiTestUtils.getTextContent(container)).contains("initial");
 
         // when
         containerButton.click();
 
         // then
-        assertThat(KaribuUtils.getTextContent(container)).contains("updated");
+        assertThat(UiTestUtils.getTextContent(container)).contains("updated");
 
         // when
         headlineButton.click();
 
         // then
-        assertThat(KaribuUtils.getTextContent(container)).contains("HeadlineButtonCounter: 1");
+        assertThat(UiTestUtils.getTextContent(container)).contains("HeadlineButtonCounter: 1");
     }
 
     @Test
@@ -138,7 +138,7 @@ class UIHeadlineIntegrationTest {
 
         var container = (Headline)VaadinUiCreator.createComponent(pmo, new BindingContext());
 
-        assertThat(KaribuUtils.getTextContent(container)).contains("HeaderTitle");
+        assertThat(UiTestUtils.getTextContent(container)).contains("HeaderTitle");
     }
 
     @Test

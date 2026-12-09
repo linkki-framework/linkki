@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.linkki.core.ui.test.KaribuConfiguration;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.vaadin.component.section.LinkkiSection;
 import org.linkki.samples.appsample.model.InMemoryBusinessPartnerRepository;
 import org.linkki.samples.appsample.pmo.section.PartnerDetailsSectionPmo;
@@ -85,7 +85,7 @@ class PartnerDetailsViewTest {
         // given
         UI.getCurrent().navigate(PartnerDetailsView.class, johnDoesId);
         _get(Tabs.class).setSelectedIndex(2);
-        var addressTable = KaribuUtils.Layouts.getWithPmo(LinkkiSection.class, AddressTablePmo.class);
+        var addressTable = UiTestUtils.Layouts.getWithPmo(LinkkiSection.class, AddressTablePmo.class);
 
         // when
         _get(addressTable, Button.class, ss -> ss.withId("addAddressDialogPmo")).click();
@@ -96,22 +96,22 @@ class PartnerDetailsViewTest {
         var postalCode = _get(dialog, TextField.class, ss -> ss.withId("postalCode"));
         var city = _get(dialog, TextField.class, ss -> ss.withId("city"));
         var country = _get(dialog, TextField.class, ss -> ss.withId("country"));
-        KaribuUtils.Fields.setValue(street, "Mediterranean Avenue");
-        KaribuUtils.Fields.setValue(streetNumber, "1");
-        KaribuUtils.Fields.setValue(postalCode, "12345");
-        KaribuUtils.Fields.setValue(city, "San Francisco");
-        KaribuUtils.Fields.setValue(country, "USA");
+        UiTestUtils.Fields.setValue(street, "Mediterranean Avenue");
+        UiTestUtils.Fields.setValue(streetNumber, "1");
+        UiTestUtils.Fields.setValue(postalCode, "12345");
+        UiTestUtils.Fields.setValue(city, "San Francisco");
+        UiTestUtils.Fields.setValue(country, "USA");
 
-        KaribuUtils.Dialogs.clickOkButton();
+        UiTestUtils.Dialogs.clickOkButton();
 
         // then
         LocatorJ._assertNoDialogs();
-        var grid = KaribuUtils.Grids.get(addressTable);
-        assertThat(KaribuUtils.Grids.getTextContentsInColumn(grid, "street")).contains("Mediterranean Avenue");
-        assertThat(KaribuUtils.Grids.getTextContentsInColumn(grid, "streetNumber")).contains("1");
-        assertThat(KaribuUtils.Grids.getTextContentsInColumn(grid, "postalCode")).contains("12345");
-        assertThat(KaribuUtils.Grids.getTextContentsInColumn(grid, "city")).contains("San Francisco");
-        assertThat(KaribuUtils.Grids.getTextContentsInColumn(grid, "country")).contains("USA");
+        var grid = UiTestUtils.Grids.get(addressTable);
+        assertThat(UiTestUtils.Grids.getTextContentsInColumn(grid, "street")).contains("Mediterranean Avenue");
+        assertThat(UiTestUtils.Grids.getTextContentsInColumn(grid, "streetNumber")).contains("1");
+        assertThat(UiTestUtils.Grids.getTextContentsInColumn(grid, "postalCode")).contains("12345");
+        assertThat(UiTestUtils.Grids.getTextContentsInColumn(grid, "city")).contains("San Francisco");
+        assertThat(UiTestUtils.Grids.getTextContentsInColumn(grid, "country")).contains("USA");
     }
     // end::testAddAddressValid[]
 
@@ -121,7 +121,7 @@ class PartnerDetailsViewTest {
         // given
         UI.getCurrent().navigate(PartnerDetailsView.class, johnDoesId);
         _get(Tabs.class).setSelectedIndex(2);
-        var addressTablePmo = KaribuUtils.Layouts.getWithPmo(LinkkiSection.class, AddressTablePmo.class);
+        var addressTablePmo = UiTestUtils.Layouts.getWithPmo(LinkkiSection.class, AddressTablePmo.class);
 
         // when
         _get(addressTablePmo, Button.class, ss -> ss.withId("addAddressDialogPmo")).click();
@@ -132,7 +132,7 @@ class PartnerDetailsViewTest {
         var postalCode = _get(dialog, TextField.class, ss -> ss.withId("postalCode"));
         var city = _get(dialog, TextField.class, ss -> ss.withId("city"));
 
-        KaribuUtils.Dialogs.clickOkButton();
+        UiTestUtils.Dialogs.clickOkButton();
 
         // then
         assertThat(street.getErrorMessage()).isEqualTo("The field Street must not be empty.");

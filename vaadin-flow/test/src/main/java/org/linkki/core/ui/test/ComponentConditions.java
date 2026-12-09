@@ -27,7 +27,7 @@ import org.assertj.core.presentation.Representation;
 import org.linkki.util.Consumers;
 
 import com.github.mvysny.kaributesting.v10.LocatorJ;
-import com.github.mvysny.kaributesting.v10.PrettyPrintTreeKt;
+import com.vaadin.browserless.internal.PrettyPrintTree;
 import com.github.mvysny.kaributesting.v10.SearchSpec;
 import com.github.mvysny.kaributesting.v10.SearchSpecJ;
 import com.vaadin.flow.component.Component;
@@ -53,8 +53,8 @@ public class ComponentConditions {
     public static Condition<Component> childOf(Component parent) {
         return new Condition<>(c -> isChildOf(c, parent),
                 "a child of %s, but the parent has the component tree \n%s",
-                PrettyPrintTreeKt.toPrettyString(parent),
-                KaribuUtils.getComponentTree(parent));
+                PrettyPrintTree.toPrettyString(parent),
+                UiTestUtils.getComponentTree(parent));
     }
 
     private static boolean isChildOf(Component child, Component parent) {

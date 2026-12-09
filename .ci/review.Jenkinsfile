@@ -117,6 +117,7 @@ pipeline {
                                 withMaven(mavenLocalRepo: '${MAVEN_REPOSITORY}', publisherStrategy: 'EXPLICIT', options: [artifactsPublisher()]) {
                                     sh 'mvn -T 8 \
                                         verify \
+                                        -Pskip-frontend \
                                         -pl "!vaadin-flow/doc" \
                                         -Drevapi.skip \
                                         -Dflatten.skip \

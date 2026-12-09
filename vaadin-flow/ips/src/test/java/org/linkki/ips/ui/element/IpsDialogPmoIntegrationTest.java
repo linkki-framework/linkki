@@ -3,7 +3,7 @@ package org.linkki.ips.ui.element;
 import static com.github.mvysny.kaributesting.v10.LocatorJ._find;
 import static com.github.mvysny.kaributesting.v10.LocatorJ._get;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.linkki.core.ui.test.KaribuUtils.getTextContent;
+import static org.linkki.core.ui.test.UiTestUtils.getTextContent;
 
 import org.faktorips.runtime.IMarker;
 import org.faktorips.runtime.Message;
@@ -19,7 +19,7 @@ import org.linkki.core.ui.element.annotation.UILabel;
 import org.linkki.core.ui.element.annotation.UITextField;
 import org.linkki.core.ui.layout.annotation.UISection;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.vaadin.component.base.LinkkiText;
 import org.linkki.framework.ui.dialogs.DialogPmo;
 import org.linkki.framework.ui.dialogs.OkCancelDialog;
@@ -47,7 +47,7 @@ class IpsDialogPmoIntegrationTest {
         dialogButton.click();
         var dialog = _get(OkCancelDialog.class);
         var dialogTextField = _get(dialog, TextField.class);
-        KaribuUtils.Fields.setValue(dialogTextField, "");
+        UiTestUtils.Fields.setValue(dialogTextField, "");
         var filteredValidationMessages = _find(dialog, LinkkiText.class,
                                                ss -> ss.withClasses("linkki-dialog-message-area"));
 
@@ -55,21 +55,21 @@ class IpsDialogPmoIntegrationTest {
                 .as("The required field message should not be displayed before clicking ok")
                 .isEmpty();
 
-        KaribuUtils.Dialogs.clickOkButton();
+        UiTestUtils.Dialogs.clickOkButton();
 
         assertThat(dialog.getContent().isOpened()).isTrue();
-        assertThat(KaribuUtils.Dialogs.getOkButton(dialog).isEnabled()).isFalse();
-        assertThat(getTextContent(KaribuUtils.Dialogs.getFirstMessage(dialog)))
+        assertThat(UiTestUtils.Dialogs.getOkButton(dialog).isEnabled()).isFalse();
+        assertThat(getTextContent(UiTestUtils.Dialogs.getFirstMessage(dialog)))
                 .as("The dialog should show an error message")
                 .isEqualTo("The new text cannot be empty.");
 
-        KaribuUtils.Fields.setValue(dialogTextField, "test");
+        UiTestUtils.Fields.setValue(dialogTextField, "test");
         var validValueValidationMessages = _find(dialog, LinkkiText.class,
                                                  ss -> ss.withClasses("linkki-dialog-message-area"));
 
         assertThat(validValueValidationMessages).isEmpty();
 
-        KaribuUtils.Dialogs.clickOkButton();
+        UiTestUtils.Dialogs.clickOkButton();
 
         assertThat(_find(Dialog.class)).isEmpty();
         var label = _get(section, Component.class, ss -> ss.withId("foo"));

@@ -2,9 +2,9 @@ vaadin-form-item {
     width: 100%;
 }
 
-vaadin-form-item::part(label) {
-    /* customizable label width */
-    --_form-item-labels-aside: var(--linkki-form-item-label-width, var(--vaadin-form-layout-label-width, var(--vaadin-form-layout-label-width, 8em)));
+/* customizable label width */
+vaadin-form-item:not([label-position='top'])::part(label) {
+    width: var(--linkki-form-item-label-width, var(--vaadin-form-layout-label-width, 8em));
 }
 
 /*

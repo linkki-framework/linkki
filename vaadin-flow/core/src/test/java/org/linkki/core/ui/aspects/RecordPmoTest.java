@@ -31,7 +31,7 @@ import org.linkki.core.ui.element.annotation.UILabel;
 import org.linkki.core.ui.element.annotation.UITextField;
 import org.linkki.core.ui.layout.annotation.UISection;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils.Grids;
+import org.linkki.core.ui.test.UiTestUtils.Grids;
 import org.linkki.core.vaadin.component.base.LinkkiText;
 
 import com.vaadin.flow.component.grid.Grid;

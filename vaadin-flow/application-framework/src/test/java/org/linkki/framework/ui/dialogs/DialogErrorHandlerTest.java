@@ -34,7 +34,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.util.handler.Handler;
 
 import com.github.mvysny.kaributesting.v10.MockVaadin;
@@ -89,7 +89,7 @@ class DialogErrorHandlerTest {
         var errorDialog = _get(OkCancelDialog.class);
         assertThat(errorDialog.getCaption())
                 .as("Check dialog caption is as configured").isEqualTo(dialogConfig.getCaption());
-        var dialogContent = KaribuUtils.printComponentTree(errorDialog.getContentArea());
+        var dialogContent = UiTestUtils.printComponentTree(errorDialog.getContentArea());
         assertThat(dialogContent).contains("custom error message")
                 .contains("Timestamp")
                 .contains("Cause");
@@ -124,7 +124,7 @@ class DialogErrorHandlerTest {
         _assertOne(ConfirmationDialog.class);
         var errorDialog = _get(ConfirmationDialog.class);
         assertThat(errorDialog.getContentArea().getChildren())
-                .map(KaribuUtils::getTextContent)
+                .map(UiTestUtils::getTextContent)
                 .containsExactly(exceptionMessage);
 
         errorDialog.ok();
@@ -146,7 +146,7 @@ class DialogErrorHandlerTest {
         _assertOne(ConfirmationDialog.class);
         var errorDialog = _get(ConfirmationDialog.class);
         assertThat(errorDialog.getContentArea().getChildren())
-                .map(KaribuUtils::getTextContent)
+                .map(UiTestUtils::getTextContent)
                 .containsExactly(exceptionMessage);
 
         errorDialog.ok();

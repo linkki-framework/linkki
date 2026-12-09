@@ -113,6 +113,53 @@
 
 === Version {vproject}
 
+==== Version Updates
+
+The following versions have been updated:
+
+// Only track dependencies that are relevant for downstream projects
+[cols="a,a,a"]
+|===
+| Dependency                    | New version                                                                        | Previous version
+
+| Vaadin                        | 25.4.0-rc5 (link:https://github.com/vaadin/platform/releases/tag/25.4.0-rc5[Release Notes]) | 25.3.7
+|===
+
+===== Notable Changes with Vaadin 25.4.0
+
+// https://faktorzehn.atlassian.net/browse/LIN-5115
+* *Style adjustments* +
+The update to Vaadin 25.4.0 includes style adjustments to radio groups and form items.
+As a result, the spacing after radio button labels may change slightly.
+Alignment changes of required form items are mitigated in linkki.
+Custom stylings may need to be adjusted accordingly.
+* *JavaScript execution* +
+Vaadin 25.4 provides typed definitions (`@JsDefinition` with `JsInvokers` or `JsSnippets`) to execute JavaScript and to define Lit templates (see link:https://vaadin.com/docs/next/flow/component-internals/element-api/calling-javascript#declaring-javascript[Calling JavaScript from the Server]).
+These also work with a content security policy that forbids `unsafe-eval`.
+With the strict mode of the link:https://vaadin.com/docs/next/flow/security/protections/content-security-policy[Content Security Policy] enabled, `executeJs` with a string expression is no longer allowed.
+linkki was adapted accordingly, for example for the browser confirmation in `HasBrowserConfirmation` and the item styles of comboboxes.
+Projects that call `executeJs` with plain strings or use `LitRenderer.of` with a template string should check whether they need to be adjusted as well.
+* *Adjustment of paddings* +
+Paddings of labels are adjusted in this version to make them more consistent. While this is an improvement, it may result to changed wrapping behavior in layouts as certain elements now may take up less space.
+
+==== Testing
+
+// https://faktorzehn.atlassian.net/browse/LIN-5115
+* *Vaadin Browserless as new dependency of `linkki-vaadin-flow-test`* +
+`linkki-vaadin-flow-test` now also brings the dependency to link:https://vaadin.com/docs/next/flow/testing/browserless[Vaadin Browserless] (`com.vaadin:browserless-test-shared`). This makes it possible to also use the functionalities of Vaadin Browserless.
+// https://faktorzehn.atlassian.net/browse/LIN-5115
+* [.api-change] *`KaribuUtils` deprecated in favor of `UiTestUtils`* +
+`KaribuUtils` in `linkki-vaadin-flow-test` is now deprecated, as UI tests are no longer based only on Karibu Testing.
+Its replacement `UiTestUtils` is located in the same package and provides exactly the same methods.
+The printed component tree of `getComponentTree` and `printComponentTree` changes slightly, e.g. it displays additional properties.
+Tests that compare the printed tree exactly may need to be adjusted.
++
+.Migration
+[NOTE]
+====
+Replace `org.linkki.core.ui.test.KaribuUtils` with `org.linkki.core.ui.test.UiTestUtils`.
+====
+
 === Version 2.11.0-a20261211-01
 
 ==== Components, UI Annotations and Aspects
@@ -136,7 +183,7 @@ The following versions have been updated:
 | Dependency                    | New version                                                                        | Previous version
 
 | Vaadin                        | 25.3.7 (link:https://github.com/vaadin/platform/releases/tag/25.3.7[Release Notes]) | 25.3.4
-| Faktor-IPS                    | 27.1.0.rc01 (link:https://doc.faktorzehn.org/faktor-ips/27.1.0-rc01/01_releasenotes/index.html[Release Notes]) | 27.1.0.rc01
+| Faktor-IPS                    | 27.1.0.rc01 (link:https://doc.faktorzehn.org/faktor-ips/27.1.0-rc01/01_releasenotes/index.html[Release Notes]) | 27.1.0.a20261013-01
 | Apache Commons Lang 3         | 3.22.0 (link:https://commons.apache.org/proper/commons-lang/changes.html#a3.22.0[Release Notes]) | 3.21.0
 | Spring Boot compatibility tested for | 4.2.0 (link:https://github.com/spring-projects/spring-boot/releases/tag/v4.2.0[Release Notes]) | 4.1.2
 | Spring Framework | 7.1.0 (link:https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.0-Release-Notes[Release Notes]) | 7.0.10

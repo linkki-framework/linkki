@@ -110,7 +110,7 @@ public class LinkkiTabSheet {
      * @return description of the tab sheet
      */
     public String getDescription() {
-        return getTab().getElement().getAttribute("title");
+        return requireNonNull(getTab().getElement().getAttribute("title"));
     }
 
     protected void select(HasComponents contentWrapper, SelectedChangeEvent e) {
@@ -186,7 +186,7 @@ public class LinkkiTabSheet {
 
         private BooleanSupplier visibilitySupplier = () -> true;
 
-        private final List<ComponentEventListener<TabSheetSelectionChangeEvent>> selectionChangeListeners =
+        private final List<ComponentEventListener<TabSheetSelectionChangeEvent>> selectionChangeListeners = 
                 new ArrayList<>();
 
         private LinkkiTabSheetBuilder(String id) {

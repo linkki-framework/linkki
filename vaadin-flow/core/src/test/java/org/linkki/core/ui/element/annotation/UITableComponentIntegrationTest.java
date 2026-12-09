@@ -23,7 +23,7 @@ import org.linkki.core.ui.creation.VaadinUiCreator;
 import org.linkki.core.ui.layout.annotation.UIVerticalLayout;
 import org.linkki.core.ui.table.column.annotation.UITableColumn;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.ui.test.TestLogAppender;
 import org.linkki.core.ui.wrapper.NoLabelComponentWrapper;
 import org.linkki.core.uicreation.UiCreator;
@@ -107,7 +107,7 @@ class UITableComponentIntegrationTest {
                                                                                      NoLabelComponentWrapper::new);
         @SuppressWarnings("unchecked")
         var grid = (Grid<Object>)wrapper.getComponent();
-        KaribuUtils.UI.push();
+        UiTestUtils.UI.push();
 
         assertThat(grid.getColumns()).hasSize(1);
     }
@@ -193,7 +193,7 @@ class UITableComponentIntegrationTest {
                 .isEmpty();
         assertThat(grid.getElement().hasAttribute("content-loading")).isTrue();
 
-        KaribuUtils.UI.push(ui);
+        UiTestUtils.UI.push(ui);
 
         assertThat(grid.getListDataView().getItems()).hasSize(1);
         assertThat(grid.getElement().hasAttribute("content-loading")).isFalse();
@@ -207,7 +207,7 @@ class UITableComponentIntegrationTest {
                 .hasSize(1);
         assertThat(grid.getElement().hasAttribute("content-loading")).isTrue();
 
-        KaribuUtils.UI.push(ui);
+        UiTestUtils.UI.push(ui);
 
         assertThat(grid.getListDataView().getItems()).isEmpty();
         assertThat(grid.getElement().hasAttribute("content-loading")).isFalse();
@@ -228,7 +228,7 @@ class UITableComponentIntegrationTest {
         @SuppressWarnings("unchecked")
         var grid = (Grid<Object>)wrapper.getComponent();
         assertThat(grid.getElement().hasAttribute("content-loading")).isTrue();
-        KaribuUtils.UI.push(ui);
+        UiTestUtils.UI.push(ui);
         assertThat(testLogAppender.getLoggedEvents(Level.ERROR)).isEmpty();
         assertThat(grid.getListDataView().getItems()).hasSize(1);
         assertThat(grid.getElement().hasAttribute("has-loading-error")).isFalse();
@@ -239,7 +239,7 @@ class UITableComponentIntegrationTest {
         pmo.setException(true);
         bindingContext.modelChanged();
         assertThat(grid.getElement().hasAttribute("content-loading")).isTrue();
-        KaribuUtils.UI.push(ui);
+        UiTestUtils.UI.push(ui);
 
         var errorLogs = testLogAppender.getLoggedEvents(Level.ERROR);
         assertThat(errorLogs).hasSize(1);
@@ -254,7 +254,7 @@ class UITableComponentIntegrationTest {
         bindingContext.modelChanged();
         assertThat(grid.getElement().hasAttribute("has-loading-error")).isFalse();
         assertThat(grid.getElement().hasAttribute("content-loading")).isTrue();
-        KaribuUtils.UI.push(ui);
+        UiTestUtils.UI.push(ui);
 
         assertThat(grid.getElement().hasAttribute("has-loading-error")).isFalse();
         assertThat(grid.getStyle().get("--loading-error-message")).isNullOrEmpty();

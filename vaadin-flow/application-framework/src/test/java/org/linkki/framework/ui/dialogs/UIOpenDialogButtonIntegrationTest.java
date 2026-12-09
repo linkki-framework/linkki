@@ -20,7 +20,7 @@ import static com.github.mvysny.kaributesting.v10.LocatorJ._get;
 import static com.vaadin.flow.component.button.ButtonVariant.LUMO_PRIMARY;
 import static com.vaadin.flow.component.button.ButtonVariant.LUMO_SMALL;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.linkki.core.ui.test.KaribuUtils.getTextContent;
+import static org.linkki.core.ui.test.UiTestUtils.getTextContent;
 
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
@@ -38,9 +38,9 @@ import org.linkki.core.ui.element.annotation.UILabel;
 import org.linkki.core.ui.element.annotation.UITextField;
 import org.linkki.core.ui.layout.annotation.UISection;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
-import org.linkki.core.ui.test.KaribuUtils.Dialogs;
-import org.linkki.core.ui.test.KaribuUtils.Fields;
+import org.linkki.core.ui.test.UiTestUtils;
+import org.linkki.core.ui.test.UiTestUtils.Dialogs;
+import org.linkki.core.ui.test.UiTestUtils.Fields;
 import org.linkki.core.vaadin.component.base.LinkkiText;
 import org.linkki.util.handler.Handler;
 import org.linkki.util.validation.ValidationMarker;
@@ -88,7 +88,7 @@ class UIOpenDialogButtonIntegrationTest {
         button.click();
 
         var dialog = _get(Dialog.class);
-        assertThat(KaribuUtils.getComponentTree(dialog))
+        assertThat(UiTestUtils.getComponentTree(dialog))
                 .contains("dialog caption");
 
         Dialogs.clickOkButton();
@@ -136,7 +136,7 @@ class UIOpenDialogButtonIntegrationTest {
 
         assertThat(modelChangedCounter.get()).isOne();
         var dialog = _get(Dialog.class);
-        assertThat(KaribuUtils.getComponentTree(dialog))
+        assertThat(UiTestUtils.getComponentTree(dialog))
                 .contains("dialog caption");
 
         Dialogs.clickOkButton();
@@ -208,7 +208,7 @@ class UIOpenDialogButtonIntegrationTest {
 
         assertThat(modelChangedCounter.get()).isOne();
         var dialog = _get(Dialog.class);
-        assertThat(KaribuUtils.getComponentTree(dialog))
+        assertThat(UiTestUtils.getComponentTree(dialog))
                 .contains("Dialog Caption");
 
         Dialogs.clickOkButton();

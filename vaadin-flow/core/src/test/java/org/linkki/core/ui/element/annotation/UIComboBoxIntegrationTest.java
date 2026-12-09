@@ -44,7 +44,7 @@ import org.linkki.core.ui.aspects.types.TextAlignment;
 import org.linkki.core.ui.bind.TestEnum;
 import org.linkki.core.ui.element.annotation.UIComboBoxIntegrationTest.ComboBoxTestPmo;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.ui.wrapper.NoLabelComponentWrapper;
 import org.linkki.core.uicreation.UiCreator;
 import org.linkki.core.uiframework.UiFramework;
@@ -150,7 +150,7 @@ class UIComboBoxIntegrationTest extends ComponentAnnotationIntegrationTest<Combo
         modelChanged();
         assertThat(comboBox.getValue(), is(TestEnum.TWO));
 
-        KaribuUtils.Fields.setValue(comboBox, TestEnum.ONE);
+        UiTestUtils.Fields.setValue(comboBox, TestEnum.ONE);
         assertThat(getDefaultModelObject().getValue(), is(TestEnum.ONE));
 
         getDefaultModelObject().setValue(TestEnum.EMPTY);
@@ -191,20 +191,20 @@ class UIComboBoxIntegrationTest extends ComponentAnnotationIntegrationTest<Combo
         modelChanged();
         assertThat(comboBox.isRequiredIndicatorVisible(), is(true));
 
-        KaribuUtils.Fields.setValue(comboBox, TestEnum.ONE);
+        UiTestUtils.Fields.setValue(comboBox, TestEnum.ONE);
         assertThat(getDefaultModelObject().getValue(), is(TestEnum.ONE));
 
-        KaribuUtils.Fields.setValue(comboBox, null);
+        UiTestUtils.Fields.setValue(comboBox, null);
         assertThat(getDefaultModelObject().getValue(), is(nullValue()));
     }
 
     @Test
     void testNullInput_AvailableValuesDoesNotContainNull() {
         assertThat(getDefaultPmo().getValueAvailableValues(), not(contains(nullValue())));
-        KaribuUtils.Fields.setValue(getDynamicComponent(), TestEnum.ONE);
+        UiTestUtils.Fields.setValue(getDynamicComponent(), TestEnum.ONE);
         assertThat(getDefaultModelObject().getValue(), is(TestEnum.ONE));
 
-        KaribuUtils.Fields.setValue(getDynamicComponent(), null);
+        UiTestUtils.Fields.setValue(getDynamicComponent(), null);
 
         assertThat(getDefaultModelObject().getValue(), is(TestEnum.ONE));
     }

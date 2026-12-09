@@ -7,7 +7,6 @@ package org.linkki.core.ui.test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.linkki.core.ui.test.KaribuUtils.Dialogs.getFirstMessage;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
@@ -55,6 +54,7 @@ import com.vaadin.flow.server.Command;
 import com.vaadin.flow.shared.communication.PushMode;
 
 @ExtendWith(KaribuUIExtension.class)
+@SuppressWarnings("deprecation")
 class KaribuUtilsTest {
 
     @Test
@@ -324,6 +324,45 @@ class KaribuUtilsTest {
         assertThat(KaribuUtils.getTextContent(component)).isEqualTo(text);
     }
 
+    @Test
+    void testGetRootComponent() {
+        var root = new Div(new Span());
+        UI.getCurrent().add(root);
+        new Notification().open();
+
+        assertThat(KaribuUtils.getRootComponent(Div.class)).isSameAs(root);
+    }
+
+    @Test
+    void testGetRootComponent_NoComponents() {
+        assertThrows(AssertionError.class, () -> KaribuUtils.getRootComponent(Div.class));
+    }
+
+    @Test
+    void testGetRootComponent_WrongType() {
+        UI.getCurrent().add(new Div());
+
+        assertThrows(AssertionError.class, () -> KaribuUtils.getRootComponent(Span.class));
+    }
+
+    @Test
+    void testGetRootComponent_MultipleComponents() {
+        UI.getCurrent().add(new Div(), new Div());
+
+        assertThrows(AssertionError.class, () -> KaribuUtils.getRootComponent(Div.class));
+    }
+
+    @Test
+    void testGetComponentTree_Grid_ColumnProperties() {
+        var grid = new Grid<String>();
+        grid.addColumn(s -> s).setHeader("header").setKey("key").setResizable(true).setAutoWidth(true);
+        grid.addColumn(s -> s);
+
+        var tree = KaribuUtils.getComponentTree(grid);
+
+        assertThat(tree).contains("header='header'", "key='key'", "resizable", "autoWidth", "Column[flexGrow=1]");
+    }
+
     @Nested
     class UITests {
 
@@ -386,6 +425,53 @@ class KaribuUtilsTest {
             notification.open();
 
             assertThat(KaribuUtils.Notifications.getTitle(notification)).isEqualTo("notification title");
+        }
+
+        @Test
+        void testGetNotificationDescription() {
+            var notification = openNotificationUtilNotification(Severity.INFO, "title", "description");
+
+            assertThat(KaribuUtils.Notifications.getDescription(notification)).isEqualTo("description");
+        }
+
+        @Test
+        void testGetNotificationContentComponents() {
+            var notification = openNotificationUtilNotification(Severity.INFO, "title", "description");
+
+            assertThat(KaribuUtils.Notifications.getContentComponents(notification)).hasSize(1)
+                    .allSatisfy(c -> assertThat(KaribuUtils.getTextContent(c)).isEqualTo("description"));
+        }
+
+        @Test
+        void testGetNotificationSeverity() {
+            var info = openNotificationUtilNotification(Severity.INFO, "title", "description");
+            var warning = openNotificationUtilNotification(Severity.WARNING, "title", "description");
+            var error = openNotificationUtilNotification(Severity.ERROR, "title", "description");
+
+            assertThat(KaribuUtils.Notifications.getSeverity(info)).isEqualTo(Severity.INFO);
+            assertThat(KaribuUtils.Notifications.getSeverity(warning)).isEqualTo(Severity.WARNING);
+            assertThat(KaribuUtils.Notifications.getSeverity(error)).isEqualTo(Severity.ERROR);
+        }
+
+        @Test
+        void testGetNotificationSeverity_NotCreatedWithNotificationUtil() {
+            var notification = new Notification("text");
+            notification.open();
+
+            assertThrows(AssertionError.class, () -> KaribuUtils.Notifications.getSeverity(notification));
+        }
+
+        private Notification openNotificationUtilNotification(Severity severity, String title, String description) {
+            var descriptionDiv = new Div();
+            descriptionDiv.getElement().setProperty("innerHTML", description);
+            var content = new Div(new H3(title), descriptionDiv);
+            content.getClassNames().add("linkki-notification-content");
+            var notification = new Notification(content);
+            if (severity != Severity.INFO) {
+                notification.addThemeName(severity.name().toLowerCase());
+            }
+            notification.open();
+            return notification;
         }
 
     }
@@ -635,14 +721,14 @@ class KaribuUtilsTest {
             var dialogWithError = new TestDialogLayout(Stream.of(label), okHandler, cancelHandler,
                     new Message("error code", "error text", Severity.ERROR));
 
-            var errorText = getFirstMessage(dialogWithError);
+            var errorText = KaribuUtils.Dialogs.getFirstMessage(dialogWithError);
 
             assertThat(KaribuUtils.getTextContent(errorText)).isEqualTo("error text");
         }
 
         @Test
         void testGetFirstMessage_NoMessages() {
-            assertThrows(AssertionError.class, () -> getFirstMessage(dialogLayout));
+            assertThrows(AssertionError.class, () -> KaribuUtils.Dialogs.getFirstMessage(dialogLayout));
         }
 
         static class TestDialogLayout extends Composite<Dialog> {

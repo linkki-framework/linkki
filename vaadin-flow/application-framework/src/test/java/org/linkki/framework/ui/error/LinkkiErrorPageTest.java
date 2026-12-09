@@ -19,7 +19,7 @@ import static com.github.mvysny.kaributesting.v10.LocatorJ._get;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.linkki.core.ui.test.KaribuConfiguration.withDefaults;
-import static org.linkki.core.ui.test.KaribuUtils.getTextContent;
+import static org.linkki.core.ui.test.UiTestUtils.getTextContent;
 
 import java.io.Serial;
 import java.util.List;
@@ -31,7 +31,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 
 import com.github.mvysny.kaributesting.v10.MockVaadin;
 import com.vaadin.flow.component.Component;
@@ -66,7 +66,7 @@ class LinkkiErrorPageTest {
             assertTitle(testWrapper.getTitle());
             assertThat(getTextContent(testWrapper.getMessage())).isEqualTo("An unexpected error occurred.");
             assertErrorDetails(testWrapper.getErrorDetails());
-            assertThat(KaribuUtils.printComponentTree())
+            assertThat(UiTestUtils.printComponentTree())
                     .doesNotContain(ViewWithException.EXCEPTION_MESSAGE)
                     .doesNotContain(ViewWithException.CAUSE_MESSAGE);
             assertNavigationButton(testWrapper.getNavigationButton());

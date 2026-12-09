@@ -28,7 +28,11 @@ import org.linkki.core.binding.wrapper.ComponentWrapper;
 import org.linkki.util.handler.Handler;
 
 import com.vaadin.flow.component.combobox.ComboBoxBase;
+import com.vaadin.flow.data.renderer.CompiledLitTemplate;
 import com.vaadin.flow.data.renderer.LitRenderer;
+import com.vaadin.flow.js.JsDefinition;
+import com.vaadin.flow.js.JsExpression;
+import com.vaadin.flow.js.JsSnippets;
 
 /**
  * Aspect definition that calls a method named
@@ -73,7 +77,7 @@ public class BindComboBoxItemStyleAspectDefinition extends StaticModelToUiAspect
         @SuppressWarnings("unchecked")
         var comboBox = (ComboBoxBase<?, Object, Object>)componentWrapper.getComponent();
         return f -> comboBox
-                .setRenderer(LitRenderer.of("<div class=\"${item." + STYLE + "}\">${item." + LABEL + "}</div>")
+                .setRenderer(LitRenderer.of(JsSnippets.of(ItemTemplates.class).styledItem())
                         .withProperty(STYLE, f::apply)
                         .withProperty(LABEL, comboBox.getItemLabelGenerator()::apply));
     }
@@ -86,5 +90,16 @@ public class BindComboBoxItemStyleAspectDefinition extends StaticModelToUiAspect
         new BindComboBoxItemStyleAspectDefinition(style)
                 .createComponentValueSetter(componentWrapper)
                 .accept(s -> style);
+    }
+
+    /**
+     * Compiled templates for the combo box items. They are declared as {@link JsSnippets} so that
+     * they also work with a content security policy that forbids {@code unsafe-eval}.
+     */
+    @JsDefinition
+    interface ItemTemplates extends JsSnippets {
+
+        @JsExpression("return html`<div class=\"${item." + STYLE + "}\">${item." + LABEL + "}</div>`;")
+        CompiledLitTemplate styledItem();
     }
 }

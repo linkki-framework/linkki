@@ -43,7 +43,7 @@ class KaribuUITest {
 
         assertThat(UI.getCurrent().getLocale()).isEqualTo(expectedLocale);
 
-        KaribuUtils.UI.refresh();
+        UiTestUtils.UI.refresh();
 
         assertThat(UI.getCurrent().getLocale()).isEqualTo(expectedLocale);
     }

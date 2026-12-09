@@ -26,7 +26,7 @@ public class ComponentTreeRepresentation implements Representation {
     @Override
     public String toStringOf(Object object) {
         if (object instanceof Component component) {
-            return KaribuUtils.getComponentTree(component);
+            return UiTestUtils.getComponentTree(component);
         } else {
             return fallback.toStringOf(object);
         }

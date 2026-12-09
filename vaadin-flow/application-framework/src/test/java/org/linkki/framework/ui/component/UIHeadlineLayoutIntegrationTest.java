@@ -22,7 +22,7 @@ import org.linkki.core.ui.creation.VaadinUiCreator;
 import org.linkki.core.ui.element.annotation.UIButton;
 import org.linkki.core.ui.element.annotation.UILabel;
 import org.linkki.core.ui.layout.annotation.UIHorizontalLayout;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.vaadin.component.base.LinkkiText;
 
 import com.vaadin.flow.component.button.Button;
@@ -83,10 +83,10 @@ class UIHeadlineLayoutIntegrationTest {
         assertThat(h2.getText()).isEqualTo("Headline");
         assertThat(h2.getChildren().toList()).hasSize(2);
 
-        assertThat(KaribuUtils.getWithId(headline, LinkkiText.class, "title")).isNotNull()
+        assertThat(UiTestUtils.getWithId(headline, LinkkiText.class, "title")).isNotNull()
                 .extracting(LinkkiText::getText).isEqualTo("initial");
 
-        assertThat(KaribuUtils.getWithId(headline, Button.class, "button")).isNotNull()
+        assertThat(UiTestUtils.getWithId(headline, Button.class, "button")).isNotNull()
                 .extracting(Button::getText).isEqualTo("Button");
     }
 

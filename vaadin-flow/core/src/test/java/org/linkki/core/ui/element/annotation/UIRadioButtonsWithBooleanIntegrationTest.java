@@ -22,7 +22,7 @@ import org.linkki.core.defaults.ui.aspects.types.AvailableValuesType;
 import org.linkki.core.pmo.ModelObject;
 import org.linkki.core.ui.layout.annotation.UISection;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.ui.wrapper.NoLabelComponentWrapper;
 import org.linkki.core.ui.wrapper.VaadinComponentWrapper;
 import org.linkki.core.uicreation.UiCreator;
@@ -48,14 +48,14 @@ class UIRadioButtonsWithBooleanIntegrationTest {
         assertThat(radioButtons.getListDataView().getItems().toList())
                 .containsExactly(Optional.of(true), Optional.of(false), Optional.empty());
 
-        KaribuUtils.Fields.setValue(radioButtons, Optional.of(true));
+        UiTestUtils.Fields.setValue(radioButtons, Optional.of(true));
 
         assertThat(radioButtons.getChildren().toList().get(0).getElement().getProperty("checked"))
                 .isEqualTo("true");
         assertThat(radioButtons.getValue()).hasValue(true);
         assertThat(modelObject.getValue()).isTrue();
 
-        KaribuUtils.Fields.setValue(radioButtons, null);
+        UiTestUtils.Fields.setValue(radioButtons, null);
 
         assertThat(radioButtons.getValue()).isEmpty();
         assertThat(modelObject.getValue()).isNull();
@@ -73,12 +73,12 @@ class UIRadioButtonsWithBooleanIntegrationTest {
         assertThat(radioButtons.getListDataView().getItems().toList())
                 .containsExactly(Optional.of(true), Optional.of(false));
 
-        KaribuUtils.Fields.setValue(radioButtons, Optional.of(true));
+        UiTestUtils.Fields.setValue(radioButtons, Optional.of(true));
 
         assertThat(radioButtons.getValue()).isEqualTo(Optional.of(true));
         assertThat(modelObject.getValue()).isTrue();
 
-        KaribuUtils.Fields.setValue(radioButtons, Optional.of(false));
+        UiTestUtils.Fields.setValue(radioButtons, Optional.of(false));
 
         assertThat(radioButtons.getValue()).isEqualTo(Optional.of(false));
         assertThat(modelObject.getValue()).isFalse();

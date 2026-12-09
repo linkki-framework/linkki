@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.ui.test.WithLocale;
 import org.linkki.samples.appsample.model.InMemoryBusinessPartnerRepository;
 
@@ -35,16 +35,16 @@ public class BusinessPartnerViewTest {
         var businessPartnerView = new BusinessPartnerView(InMemoryBusinessPartnerRepository.newSampleRepository());
 
         var searchField = _get(businessPartnerView, TextField.class, ss -> ss.withId("searchText"));
-        KaribuUtils.Fields.setValue(searchField, "John");
+        UiTestUtils.Fields.setValue(searchField, "John");
 
         var searchButton = _get(businessPartnerView, Button.class, ss -> ss.withId("search"));
         searchButton.click();
 
-        var resultTable = KaribuUtils.Grids.get(businessPartnerView);
+        var resultTable = UiTestUtils.Grids.get(businessPartnerView);
         assertThat(resultTable.getColumns()).hasSize(3);
 
-        var nameColumnValues = KaribuUtils.Grids.getTextContentsInColumn(resultTable, "name");
-        var addressColumnValues = KaribuUtils.Grids.getTextContentsInColumn(resultTable, "firstAddress");
+        var nameColumnValues = UiTestUtils.Grids.getTextContentsInColumn(resultTable, "name");
+        var addressColumnValues = UiTestUtils.Grids.getTextContentsInColumn(resultTable, "firstAddress");
         assertThat(nameColumnValues).containsExactly("John Doe");
         assertThat(addressColumnValues).containsExactly("Im Zollhafen 15/17\n50678 Cologne\nGermany");
     }
@@ -56,16 +56,16 @@ public class BusinessPartnerViewTest {
         var businessPartnerView = new BusinessPartnerView(InMemoryBusinessPartnerRepository.newSampleRepository());
 
         var searchField = _get(businessPartnerView, TextField.class, ss -> ss.withId("searchText"));
-        KaribuUtils.Fields.setValue(searchField, "non-existent");
+        UiTestUtils.Fields.setValue(searchField, "non-existent");
 
         var searchButton = _get(businessPartnerView, Button.class, ss -> ss.withId("search"));
         searchButton.click();
 
-        var resultTable = KaribuUtils.Grids.get(businessPartnerView);
+        var resultTable = UiTestUtils.Grids.get(businessPartnerView);
         assertThat(resultTable.getColumns()).hasSize(3);
 
-        var nameColumnValues = KaribuUtils.Grids.getTextContentsInColumn(resultTable, "name");
-        var addressColumnValues = KaribuUtils.Grids.getTextContentsInColumn(resultTable, "firstAddress");
+        var nameColumnValues = UiTestUtils.Grids.getTextContentsInColumn(resultTable, "name");
+        var addressColumnValues = UiTestUtils.Grids.getTextContentsInColumn(resultTable, "firstAddress");
         assertThat(nameColumnValues).isEmpty();
         assertThat(addressColumnValues).isEmpty();
     }

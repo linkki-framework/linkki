@@ -35,7 +35,7 @@ The test should:
 - Verify the results
 
 Access the UI components by using the static method `LocatorJ._get`.
-It is recommended to use the utility methods provided in `KaribuUtils`, as they offer more convenient and robust options for interacting with the UI.
+It is recommended to use the utility methods provided in `UiTestUtils`, as they offer more convenient and robust options for interacting with the UI.
 
 The following example shows how to search for a partner and check if a matching result is present.
 
@@ -47,14 +47,14 @@ include::{source-dir}/view/BusinessPartnerViewTest.java[tags=testSearchFieldWith
 
 [IMPORTANT]
 ====
-Always use `KaribuUtils.Fields.setValue()` to update field values.
+Always use `UiTestUtils.Fields.setValue()` to update field values.
 Calling `setValue()` directly on a component does *not* trigger the linkki binding mechanism.
 ====
 
 As you can see in the example, the _get-function obtains the search field from the BusinessPartnerView by its ID `searchText`.
 The ID of a component created by linkki is the name of the corresponding PMO <<pmo, property>>.
 
-KaribuUtils also provides convenient functions to extract all values from a column as strings.
+UiTestUtils also provides convenient functions to extract all values from a column as strings.
 As you can see, this is used to acquire the names and addresses written in the name and address column, allowing to write assertions for those values.
 
 Now, write a test case, where the search yields no result because there is no business partner matching the search criteria.

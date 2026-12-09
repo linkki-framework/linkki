@@ -28,7 +28,7 @@ import org.linkki.core.ui.aspects.annotation.BindReadOnly;
 import org.linkki.core.ui.aspects.annotation.BindReadOnly.ReadOnlyType;
 import org.linkki.core.ui.element.annotation.UICheckBoxIntegrationTest.TestCheckBoxPmo;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 
 import com.vaadin.flow.component.checkbox.Checkbox;
 
@@ -47,16 +47,16 @@ class UICheckBoxIntegrationTest extends FieldAnnotationIntegrationTest<Checkbox,
 
         assertThat(modelObject.getValue(), is(false));
 
-        KaribuUtils.Fields.setValue(checkBox, Boolean.TRUE);
+        UiTestUtils.Fields.setValue(checkBox, Boolean.TRUE);
         assertThat(modelObject.getValue(), is(true));
 
-        KaribuUtils.Fields.setValue(checkBox, Boolean.FALSE);
+        UiTestUtils.Fields.setValue(checkBox, Boolean.FALSE);
         assertThat(modelObject.getValue(), is(false));
 
-        KaribuUtils.Fields.setValue(checkBox, true);
+        UiTestUtils.Fields.setValue(checkBox, true);
         assertThat(modelObject.getValue(), is(true));
 
-        KaribuUtils.Fields.setValue(checkBox, false);
+        UiTestUtils.Fields.setValue(checkBox, false);
         assertThat(modelObject.getValue(), is(false));
 
         modelObject.setValue(true);
@@ -75,16 +75,16 @@ class UICheckBoxIntegrationTest extends FieldAnnotationIntegrationTest<Checkbox,
 
         assertThat(modelObject.getValue(), is(nullValue()));
 
-        KaribuUtils.Fields.setValue(checkBox, Boolean.TRUE);
+        UiTestUtils.Fields.setValue(checkBox, Boolean.TRUE);
         assertThat(modelObject.getValue(), is(true));
 
-        KaribuUtils.Fields.setValue(checkBox, Boolean.FALSE);
+        UiTestUtils.Fields.setValue(checkBox, Boolean.FALSE);
         assertThat(modelObject.getValue(), is(false));
 
-        KaribuUtils.Fields.setValue(checkBox, true);
+        UiTestUtils.Fields.setValue(checkBox, true);
         assertThat(modelObject.getValue(), is(true));
 
-        KaribuUtils.Fields.setValue(checkBox, false);
+        UiTestUtils.Fields.setValue(checkBox, false);
         assertThat(modelObject.getValue(), is(false));
 
         modelObject.setValue(Boolean.TRUE);
@@ -99,7 +99,7 @@ class UICheckBoxIntegrationTest extends FieldAnnotationIntegrationTest<Checkbox,
         getBindingContext().modelChanged();
         assertThat(checkBox.getValue(), is(false));
 
-        KaribuUtils.Fields.setValue(checkBox, true);
+        UiTestUtils.Fields.setValue(checkBox, true);
         modelObject.setValue(null);
         getBindingContext().modelChanged();
         assertThat(checkBox.getValue(), is(false));
@@ -125,10 +125,10 @@ class UICheckBoxIntegrationTest extends FieldAnnotationIntegrationTest<Checkbox,
         modelChanged();
         assertThat(checkBox.isRequiredIndicatorVisible(), is(true));
 
-        KaribuUtils.Fields.setValue(checkBox, true);
+        UiTestUtils.Fields.setValue(checkBox, true);
         assertThat(getDefaultModelObject().getValue(), is(true));
 
-        KaribuUtils.Fields.setValue(checkBox, false);
+        UiTestUtils.Fields.setValue(checkBox, false);
         assertThat(getDefaultModelObject().getValue(), is(false));
     }
 

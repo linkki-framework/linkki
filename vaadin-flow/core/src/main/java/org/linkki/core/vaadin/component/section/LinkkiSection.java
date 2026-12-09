@@ -193,7 +193,7 @@ public class LinkkiSection extends HtmlComponent implements HasCaption, HasPlace
      * @since 2.0.0
      */
     public List<Component> getHeaderComponents() {
-        return getChildren().filter(c -> SLOT_HEADER_COMPONENTS.contentEquals(c.getElement().getAttribute("slot")))
+        return getChildren().filter(c -> SLOT_HEADER_COMPONENTS.equals(c.getElement().getAttribute("slot")))
                 .collect(Collectors.toList());
     }
 

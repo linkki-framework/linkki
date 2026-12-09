@@ -38,6 +38,12 @@
             "code": ".*",
             "package": "com\\.vaadin\\.flow\\.component\\.internal",
             "justification": "Internal API of Vaadin"
+          },
+          {
+            "regex": true,
+            "code": "java\\.annotation\\.added",
+            "annotationType": "(com\\.vaadin\\.flow\\.component\\.internal\\.PrebuiltEventData|com\\.vaadin\\.flow\\.internal\\.SuppressForbidden|org\\.jspecify\\.annotations\\.(NullMarked|NullUnmarked))",
+            "justification": "Binary compatible, annotations added to Vaadin Flow classes"
           }
         ]
       }

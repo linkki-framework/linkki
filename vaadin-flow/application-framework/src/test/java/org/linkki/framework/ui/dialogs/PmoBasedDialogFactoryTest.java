@@ -39,7 +39,7 @@ import org.linkki.core.ui.element.annotation.UITextField;
 import org.linkki.core.ui.layout.annotation.UIFormSection;
 import org.linkki.core.ui.layout.annotation.UISection;
 import org.linkki.core.ui.layout.annotation.UIVerticalLayout;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.framework.ui.dialogs.OkCancelDialog.ButtonOption;
 import org.linkki.util.handler.Handler;
 import org.mockito.Mockito;
@@ -72,14 +72,14 @@ class PmoBasedDialogFactoryTest {
         verify(okHandler, never()).apply();
 
         assertThat(_find(dialog.getContent(), Button.class), hasSize(2));
-        assertThat(KaribuUtils.Dialogs.getContents(dialog), hasSize(1));
+        assertThat(UiTestUtils.Dialogs.getContents(dialog), hasSize(1));
     }
 
     @Test
     void testNewOkCancelDialog_CreationOfDialog_NoPmo() {
         OkCancelDialog dialog = new PmoBasedDialogFactory()
                 .newOkCancelDialog("test", Handler.NOP_HANDLER, Handler.NOP_HANDLER, ButtonOption.OK_CANCEL);
-        assertThat(KaribuUtils.Dialogs.getContents(dialog), hasSize(0));
+        assertThat(UiTestUtils.Dialogs.getContents(dialog), hasSize(0));
     }
 
     @Test
@@ -87,7 +87,7 @@ class PmoBasedDialogFactoryTest {
         OkCancelDialog dialog = new PmoBasedDialogFactory()
                 .newOkCancelDialog("test", Handler.NOP_HANDLER, Handler.NOP_HANDLER, ButtonOption.OK_CANCEL,
                                    new TestPmoSection(), new TestPmoSection());
-        assertThat(KaribuUtils.Dialogs.getContents(dialog), hasSize(2));
+        assertThat(UiTestUtils.Dialogs.getContents(dialog), hasSize(2));
     }
 
     @Test
@@ -200,7 +200,7 @@ class PmoBasedDialogFactoryTest {
     }
 
     private static List<AbstractField<?, ?>> getAllFields(OkCancelDialog dialog) {
-        return KaribuUtils.Dialogs.getContents(dialog)
+        return UiTestUtils.Dialogs.getContents(dialog)
                 .stream()
                 .flatMap(c -> getAllFields(c).stream())
                 .collect(Collectors.toList());

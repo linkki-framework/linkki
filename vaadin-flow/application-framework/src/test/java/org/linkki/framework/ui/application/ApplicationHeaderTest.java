@@ -24,7 +24,7 @@ import static org.linkki.framework.ui.application.menu.ThemeVariantToggleMenuIte
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.framework.ui.application.menu.ApplicationMenu;
 import org.linkki.framework.ui.application.menu.ApplicationMenuItemDefinition;
 import org.linkki.framework.ui.nls.NlsText;
@@ -192,7 +192,7 @@ class ApplicationHeaderTest {
         _click(_get(header, MenuItem.class, spec -> spec.withId("appmenu-info")));
 
         _assertOne(Dialog.class);
-        var dialogContent = KaribuUtils.getComponentTree(_get(Dialog.class));
+        var dialogContent = UiTestUtils.getComponentTree(_get(Dialog.class));
         assertThat(dialogContent)
                 .contains(applicationInfo.getApplicationName())
                 .contains(applicationInfo.getApplicationVersion())

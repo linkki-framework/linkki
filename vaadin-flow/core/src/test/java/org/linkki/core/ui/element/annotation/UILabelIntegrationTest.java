@@ -33,7 +33,7 @@ import org.linkki.core.ui.aspects.types.IconPosition;
 import org.linkki.core.ui.element.annotation.UILabelIntegrationTest.LabelTestPmo;
 import org.linkki.core.ui.layout.annotation.UISection;
 import org.linkki.core.ui.nls.NlsText;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.ui.test.TestLogAppender;
 import org.linkki.core.ui.wrapper.NoLabelComponentWrapper;
 import org.linkki.core.uicreation.UiCreator;
@@ -184,7 +184,7 @@ class UILabelIntegrationTest extends ComponentAnnotationIntegrationTest<LinkkiTe
         assertThat(label.getElement().hasAttribute("content-loading")).isTrue();
         assertThat(label.getElement().hasAttribute("has-loading-error")).isFalse();
 
-        KaribuUtils.UI.push(ui);
+        UiTestUtils.UI.push(ui);
 
         assertThat(label.getText()).isEqualTo("I am loaded asynchronously");
         assertThat(label.getElement().hasAttribute("content-loading")).isFalse();
@@ -220,7 +220,7 @@ class UILabelIntegrationTest extends ComponentAnnotationIntegrationTest<LinkkiTe
         assertThat(label.getElement().hasAttribute("content-loading")).isTrue();
         assertThat(label.getElement().hasAttribute("has-loading-error")).isFalse();
 
-        KaribuUtils.UI.push(ui);
+        UiTestUtils.UI.push(ui);
 
         assertThat(label.getText()).isEmpty();
         assertThat(label.getElement().getStyle().get("--loading-error-message"))

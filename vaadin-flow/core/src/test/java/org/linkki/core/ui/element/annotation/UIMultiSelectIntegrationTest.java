@@ -38,7 +38,7 @@ import org.linkki.core.defaults.ui.element.ItemCaptionProvider.ToStringCaptionPr
 import org.linkki.core.ui.bind.TestEnum;
 import org.linkki.core.ui.element.annotation.UIMultiSelectIntegrationTest.MultiSelectTestPmo;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.ui.wrapper.NoLabelComponentWrapper;
 import org.linkki.core.ui.wrapper.VaadinComponentWrapper;
 import org.linkki.core.uicreation.UiCreator;
@@ -161,10 +161,10 @@ class UIMultiSelectIntegrationTest
         modelChanged();
         assertThat(multiselect.isRequiredIndicatorVisible()).isTrue();
 
-        KaribuUtils.Fields.setValue(multiselect, Collections.singleton(TestEnum.ONE));
+        UiTestUtils.Fields.setValue(multiselect, Collections.singleton(TestEnum.ONE));
         assertThat(getDefaultModelObject().getValue()).containsExactly(TestEnum.ONE);
 
-        KaribuUtils.Fields.setValue(multiselect, null);
+        UiTestUtils.Fields.setValue(multiselect, null);
         assertThat(getDefaultModelObject().getValue()).isEmpty();
     }
 

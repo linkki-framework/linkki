@@ -23,7 +23,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.linkki.core.ui.layout.annotation.UIHorizontalLayout;
 import org.linkki.core.ui.test.ComponentConditions;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.vaadin.component.board.BoardComponent.BoardComponentVariant;
 
 import com.vaadin.flow.component.Text;
@@ -37,7 +37,7 @@ class BoardComponentTest {
 
         var boardComponent = new BoardComponent(caption, new Text(""), MEDIUM);
 
-        assertThat(KaribuUtils.getTextContent(boardComponent))
+        assertThat(UiTestUtils.getTextContent(boardComponent))
                 .contains(caption);
     }
 

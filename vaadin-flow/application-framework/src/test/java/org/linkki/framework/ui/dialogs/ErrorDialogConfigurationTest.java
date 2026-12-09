@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.router.Route;
@@ -66,14 +66,14 @@ class ErrorDialogConfigurationTest {
             var content = ErrorDialogConfiguration.createWithHandlerNavigatingTo(ROUTE_DEFAULT_TEST_VIEW)
                     .getDialogContent(errorEvent);
 
-            assertThat(content).element(0).extracting(KaribuUtils::getTextContent).isEqualTo(DEFAULT_ERROR_MESSAGE);
-            assertThat(content).element(1).extracting(KaribuUtils::getTextContent).asString()
+            assertThat(content).element(0).extracting(UiTestUtils::getTextContent).isEqualTo(DEFAULT_ERROR_MESSAGE);
+            assertThat(content).element(1).extracting(UiTestUtils::getTextContent).asString()
                     .contains(TIMESTAMP_STRING)
                     .contains(EXCEPTION_ID);
-            assertThat(content).element(2).extracting(KaribuUtils::getTextContent).asString()
+            assertThat(content).element(2).extracting(UiTestUtils::getTextContent).asString()
                     .contains(exception.getClass().getSimpleName())
                     .contains(exception.getMessage());
-            assertThat(content).element(3).extracting(KaribuUtils::getTextContent)
+            assertThat(content).element(3).extracting(UiTestUtils::getTextContent)
                     .isEqualTo(ExceptionUtils.getStackTrace(exception));
         }
 
@@ -96,12 +96,12 @@ class ErrorDialogConfigurationTest {
             var content = ErrorDialogConfiguration.createWithHandlerNavigatingTo(ROUTE_DEFAULT_TEST_VIEW)
                     .getDialogContent(errorEvent);
 
-            assertThat(content).element(0).extracting(KaribuUtils::getTextContent).isEqualTo(DEFAULT_ERROR_MESSAGE);
-            assertThat(content).element(1).extracting(KaribuUtils::getTextContent).asString()
+            assertThat(content).element(0).extracting(UiTestUtils::getTextContent).isEqualTo(DEFAULT_ERROR_MESSAGE);
+            assertThat(content).element(1).extracting(UiTestUtils::getTextContent).asString()
                     .contains(TIMESTAMP_STRING)
                     .contains(EXCEPTION_ID);
             assertThat(content)
-                    .map(KaribuUtils::printComponentTree)
+                    .map(UiTestUtils::printComponentTree)
                     .noneMatch(m -> m.contains(EXCEPTION_MESSAGE));
         }
 
@@ -118,14 +118,14 @@ class ErrorDialogConfigurationTest {
 
             var content = config.getDialogContent(errorEvent);
 
-            assertThat(content).element(0).extracting(KaribuUtils::getTextContent).isEqualTo(customErrorMessage);
-            assertThat(content).element(1).extracting(KaribuUtils::getTextContent).asString()
+            assertThat(content).element(0).extracting(UiTestUtils::getTextContent).isEqualTo(customErrorMessage);
+            assertThat(content).element(1).extracting(UiTestUtils::getTextContent).asString()
                     .contains(TIMESTAMP_STRING)
                     .contains(EXCEPTION_ID);
-            assertThat(content).element(2).extracting(KaribuUtils::getTextContent).asString()
+            assertThat(content).element(2).extracting(UiTestUtils::getTextContent).asString()
                     .contains(exception.getClass().getSimpleName())
                     .contains(exception.getMessage());
-            assertThat(content).element(3).extracting(KaribuUtils::getTextContent)
+            assertThat(content).element(3).extracting(UiTestUtils::getTextContent)
                     .isEqualTo(ExceptionUtils.getStackTrace(exception));
         }
 

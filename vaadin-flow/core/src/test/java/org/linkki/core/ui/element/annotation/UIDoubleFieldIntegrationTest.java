@@ -30,7 +30,7 @@ import org.linkki.core.defaults.ui.aspects.types.TooltipType;
 import org.linkki.core.defaults.ui.aspects.types.VisibleType;
 import org.linkki.core.ui.element.annotation.UIDoubleFieldIntegrationTest.DoubleFieldTestPmo;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.uiframework.UiFramework;
 
 import com.vaadin.flow.component.textfield.TextField;
@@ -58,7 +58,7 @@ class UIDoubleFieldIntegrationTest extends FieldAnnotationIntegrationTest<TextFi
         assertThat(textField.getMaxLength(), is(MAX_LENGTH));
         assertThat(textField.getValue(), is(formatter.format(0.0)));
 
-        KaribuUtils.Fields.setValue(textField, formatter.format(1.0));
+        UiTestUtils.Fields.setValue(textField, formatter.format(1.0));
         assertThat(modelObject.getValue(), is(1.0));
 
         modelObject.setValue(2.0);
@@ -69,10 +69,10 @@ class UIDoubleFieldIntegrationTest extends FieldAnnotationIntegrationTest<TextFi
     @Test
     void testSetValue_WithPrimitiveDoubleInModelObject_RevertsForNull() {
         TextField textField = createFirstComponent(new TestModelObjectWithPrimitiveDouble());
-        KaribuUtils.Fields.setValue(textField, formatter.format(1.0));
+        UiTestUtils.Fields.setValue(textField, formatter.format(1.0));
         assertThat(textField.getValue(), is(formatter.format(1.0)));
 
-        KaribuUtils.Fields.setValue(textField, "");
+        UiTestUtils.Fields.setValue(textField, "");
 
         // field reverts to last valid value
         assertThat(textField.getValue(), is(formatter.format(1.0)));
@@ -85,14 +85,14 @@ class UIDoubleFieldIntegrationTest extends FieldAnnotationIntegrationTest<TextFi
 
         assertThat(textField.getValue(), is(emptyString()));
 
-        KaribuUtils.Fields.setValue(textField, formatter.format(1.0));
+        UiTestUtils.Fields.setValue(textField, formatter.format(1.0));
         assertThat(modelObject.getValue(), is(1.0));
 
         modelObject.setValue(2.0);
         getBindingContext().modelChanged();
         assertThat(textField.getValue(), is(formatter.format(2.0)));
 
-        KaribuUtils.Fields.setValue(textField, textField.getEmptyValue());
+        UiTestUtils.Fields.setValue(textField, textField.getEmptyValue());
         assertThat(modelObject.getValue(), is(nullValue()));
     }
 
@@ -104,10 +104,10 @@ class UIDoubleFieldIntegrationTest extends FieldAnnotationIntegrationTest<TextFi
         modelChanged();
         assertThat(doubleField.isRequiredIndicatorVisible(), is(true));
 
-        KaribuUtils.Fields.setValue(doubleField, formatter.format(1.0));
+        UiTestUtils.Fields.setValue(doubleField, formatter.format(1.0));
         assertThat(getDefaultModelObject().getValue(), is(1.0));
 
-        KaribuUtils.Fields.setValue(doubleField, doubleField.getEmptyValue());
+        UiTestUtils.Fields.setValue(doubleField, doubleField.getEmptyValue());
         assertThat(getDefaultModelObject().getValue(), is(nullValue()));
     }
 

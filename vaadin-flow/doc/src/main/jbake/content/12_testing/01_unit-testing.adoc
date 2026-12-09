@@ -203,12 +203,12 @@ class SimpleTestClassWithLocaleEn {
 ----
 
 [[karibu-utils]]
-==== Finding elements and writing assertions with `KaribuUtils`
+==== Finding elements and writing assertions with `UiTestUtils`
 
 Karibu provides a class `LocatorJ` that provides many useful methods to find elements, most notably `_find` and `_get`.
 In addition, the class also provides several methods for assertions such as `_assertOne` which provides a very useful failure message.
 
-The linkki extension for Karibu testing offers additional functionalities in the utility class `KaribuUtils`.
+The linkki extension for Karibu testing offers additional functionalities in the utility class `UiTestUtils`.
 The functionalities include
 
 * methods for printing out any component as String.

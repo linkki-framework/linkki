@@ -33,19 +33,18 @@ public interface HasBrowserConfirmation extends HasElement, BeforeLeaveObserver 
      * This method is used to enable the browser confirmation dialog when refresh or navigate.
      */
     default void enableBrowserConfirmation() {
-        UI.getCurrent().getPage().executeJs("window.enableOnbeforeunloadConfirmation()");
+        UI.getCurrent().getPage().executeJs(BrowserConfirmationJs.class).enable();
     }
 
     /**
      * This method is used to disable the browser confirmation dialog when refresh or navigate.
      */
     default void disableBrowserConfirmation() {
-        UI.getCurrent().getPage().executeJs("window.disableOnbeforeunloadConfirmation()");
+        UI.getCurrent().getPage().executeJs(BrowserConfirmationJs.class).disable();
     }
 
     @Override
     default void beforeLeave(BeforeLeaveEvent event) {
         disableBrowserConfirmation();
     }
-
 }

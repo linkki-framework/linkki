@@ -28,7 +28,7 @@ import org.linkki.core.defaults.ui.aspects.types.VisibleType;
 import org.linkki.core.defaults.ui.element.ItemCaptionProvider.ToStringCaptionProvider;
 import org.linkki.core.ui.bind.TestEnum;
 import org.linkki.core.ui.layout.annotation.UISection;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.checkbox.CheckboxGroup;
@@ -55,7 +55,7 @@ class UICheckboxesIntegrationTest
 
         assertThat(checkboxes.getValue()).containsOnly(TestEnum.ONE, TestEnum.TWO, TestEnum.THREE, TestEnum.EMPTY);
 
-        KaribuUtils.Fields.setValue(checkboxes, Set.of(TestEnum.ONE, TestEnum.TWO));
+        UiTestUtils.Fields.setValue(checkboxes, Set.of(TestEnum.ONE, TestEnum.TWO));
 
         assertThat(checkboxes.getValue()).containsOnly(TestEnum.ONE, TestEnum.TWO);
         assertThat(modelObject.getValue()).containsOnly(TestEnum.ONE, TestEnum.TWO);

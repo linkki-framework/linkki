@@ -23,7 +23,7 @@ import org.linkki.core.defaults.ui.aspects.types.AvailableValuesType;
 import org.linkki.core.pmo.ModelObject;
 import org.linkki.core.ui.layout.annotation.UISection;
 import org.linkki.core.ui.test.KaribuUIExtension;
-import org.linkki.core.ui.test.KaribuUtils;
+import org.linkki.core.ui.test.UiTestUtils;
 import org.linkki.core.ui.test.WithLocale;
 
 import com.github.mvysny.kaributesting.v10.ComboBoxKt;
@@ -43,11 +43,11 @@ class UIComboBoxWithBooleanIntegrationTest {
         assertThat(component.isClearButtonVisible()).as("Clear button should be visible").isTrue();
         assertThat(component.getValue()).isNull();
 
-        KaribuUtils.Fields.setValue(component, true);
+        UiTestUtils.Fields.setValue(component, true);
 
         assertThat(component.getValue()).isTrue();
 
-        KaribuUtils.Fields.setValue(component, null);
+        UiTestUtils.Fields.setValue(component, null);
 
         assertThat(component.getValue()).isNull();
     }
@@ -65,11 +65,11 @@ class UIComboBoxWithBooleanIntegrationTest {
                 .isFalse();
         assertThat(component.getValue()).isFalse();
 
-        KaribuUtils.Fields.setValue(component, true);
+        UiTestUtils.Fields.setValue(component, true);
 
         assertThat(component.getValue()).isTrue();
 
-        KaribuUtils.Fields.setValue(component, null);
+        UiTestUtils.Fields.setValue(component, null);
 
         assertThat(component.getValue())
                 .as("Setting the value to null should be ignored, " +
@@ -88,11 +88,11 @@ class UIComboBoxWithBooleanIntegrationTest {
                 .as("Clear button should not be visible although data type permits null").isFalse();
         assertThat(component.getValue()).isNull();
 
-        KaribuUtils.Fields.setValue(component, true);
+        UiTestUtils.Fields.setValue(component, true);
 
         assertThat(component.getValue()).isTrue();
 
-        KaribuUtils.Fields.setValue(component, null);
+        UiTestUtils.Fields.setValue(component, null);
 
         assertThat(component.getValue())
                 .as("Setting the value to null should be ignored, " +
@@ -111,11 +111,11 @@ class UIComboBoxWithBooleanIntegrationTest {
                 .as("Clear button should not be visible").isFalse();
         assertThat(component.getValue()).isFalse();
 
-        KaribuUtils.Fields.setValue(component, true);
+        UiTestUtils.Fields.setValue(component, true);
 
         assertThat(component.getValue()).isTrue();
 
-        KaribuUtils.Fields.setValue(component, null);
+        UiTestUtils.Fields.setValue(component, null);
 
         assertThat(component.getValue())
                 .as("Setting the value to null should be ignored, " +
