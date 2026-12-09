@@ -175,6 +175,7 @@ public @interface UITableComponent {
                             NoLabelComponentWrapper::new)
                     .getComponent());
             column.setHeader(getHeaderText(rowPmoClass, method));
+            column.setResizable(true);
             return column;
         }
 

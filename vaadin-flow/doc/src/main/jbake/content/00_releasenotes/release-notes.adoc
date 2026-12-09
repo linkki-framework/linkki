@@ -144,6 +144,12 @@ Browser tests (e.g. Playwright) that click the center of a `vaadin-checkbox` may
 In such cases the click may not toggle the checkbox.
 Click the label or the input of the checkbox instead.
 
+==== Other Improvements
+
+// https://faktorzehn.atlassian.net/browse/LIN-5108
+* *Columns of `@UITableComponent` are now resizable* +
+The columns of tables created with `@UITableComponent` can now always be resized by the user.
+
 ==== Bugfixes
 
 // https://faktorzehn.atlassian.net/browse/LIN-5104

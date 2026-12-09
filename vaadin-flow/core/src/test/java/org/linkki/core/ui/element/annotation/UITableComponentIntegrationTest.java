@@ -1,5 +1,6 @@
 package org.linkki.core.ui.element.annotation;
 
+import static com.github.mvysny.kaributesting.v10.LocatorJ._find;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.Serial;
@@ -18,6 +19,8 @@ import org.linkki.core.binding.BindingContext;
 import org.linkki.core.ui.aspects.FutureAwareAspectDefinition;
 import org.linkki.core.ui.aspects.annotation.BindPlaceholder;
 import org.linkki.core.ui.aspects.types.TextAlignment;
+import org.linkki.core.ui.creation.VaadinUiCreator;
+import org.linkki.core.ui.layout.annotation.UIVerticalLayout;
 import org.linkki.core.ui.table.column.annotation.UITableColumn;
 import org.linkki.core.ui.test.KaribuUIExtension;
 import org.linkki.core.ui.test.KaribuUtils;
@@ -273,6 +276,27 @@ class UITableComponentIntegrationTest {
         Grid.Column<Object> defaultColumn = grid.getColumnByKey("defaultColumn");
         assertThat(defaultColumn).isNotNull();
         assertThat(defaultColumn.getHeaderText()).isEqualTo("Just a default test column");
+    }
+
+    @Test
+    void testCreateGrid_ColumnsResizable() {
+        var component = VaadinUiCreator.createComponent(new TestTableLayoutPmo(), bindingContext);
+        UI.getCurrent().add(component);
+
+        var grids = _find(Grid.class);
+
+        assertThat(grids).isNotEmpty();
+        var columns = grids.stream().flatMap(grid -> ((Grid<?>)grid).getColumns().stream()).toList();
+        assertThat(columns).isNotEmpty().allMatch(Grid.Column::isResizable);
+    }
+
+    @UIVerticalLayout
+    public static class TestTableLayoutPmo {
+
+        @UITableComponent(position = 10, rowPmoClass = TestRowPmo.class)
+        public List<TestRowPmo> getItems() {
+            return List.of(new TestRowPmo());
+        }
     }
 
     public static class TestTablePmo {
