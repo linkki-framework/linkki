@@ -48,7 +48,7 @@
         </RequiredIpsFeatures>
     -->
  <RequiredIpsFeatures>
-  <RequiredIpsFeature id="org.faktorips.feature" minVersion="27.1.a20260729-01"/>
+  <RequiredIpsFeature id="org.faktorips.feature" minVersion="27.1.rc01"/>
  </RequiredIpsFeatures>
 
  <!--
@@ -392,6 +392,12 @@
             <!- - Severity for validation messages when a custom datatype is used for an attribute but not listed in the <DataTypes> section.
                 Possible values are ERROR, WARNING, INFO, and NONE. - ->
             <Setting name="missingDatatypeSeverity" value="ERROR"/>
+            <!- - Severity for validation messages when a model element has no label for a supported language.
+                Possible values are ERROR, WARNING, INFO, and NONE. - ->
+            <Setting name="missingLabelSeverity" value="NONE"/>
+            <!- - Severity for validation messages when a model element has no description for a supported language.
+                Possible values are ERROR, WARNING, INFO, and NONE. - ->
+            <Setting name="missingDescriptionSeverity" value="NONE"/>
             <!- - Format for table content data.
                 Possible values are XML and CSV, where XML is the Faktor-IPS standard and CSV is a more compact form optimised for large tables.
                 Changing this setting will only affect tables when they are saved the next time. - ->
@@ -417,6 +423,8 @@
   <Setting name="duplicateProductComponentSeverity" value="WARNING"/>
   <Setting name="persistenceColumnSizeChecksSeverity" value="WARNING"/>
   <Setting name="missingDatatypeSeverity" value="WARNING"/>
+  <Setting name="missingLabelSeverity" value="NONE"/>
+  <Setting name="missingDescriptionSeverity" value="NONE"/>
   <Setting name="tableContentFormat" value="XML"/>
   <Setting enabled="false" name="generateValidatorClassDefault"/>
   <Setting enabled="false" name="genericValidationDefault"/>
@@ -438,10 +446,14 @@
         mapping of multi-byte characters depends on the encoding and database used.
         The attribute allowLazyFetchForSingleValuedAssociations defines if it is allowed to use lazy fetching 
         on the association side which holds a single value (to-one relationship side).
+        The attribute allowCascadeTypesOnInverseAssociations defines whether the cascade types MERGE, PERSIST
+        and REFRESH may be activated on inverse (detail-to-master) associations. The cascade type REMOVE
+        is never allowed on those associations.
          
         <PersistenceOptions maxColumnNameLength="30" maxTableNameLength="30"
                 maxTableColumnPrecision="31"  maxTableColumnScale="31" maxTableColumnSize="1000"
-                allowLazyFetchForSingleValuedAssociations="true">
+                allowLazyFetchForSingleValuedAssociations="true"
+                allowCascadeTypesOnInverseAssociations="false">
             <TableNamingStrategy id="org.faktorips.devtools.model.CamelCaseToUpperUnderscoreTableNamingStrategy"/>
             <TableColumnNamingStrategy id="org.faktorips.devtools.model.CamelCaseToUpperUnderscoreColumnNamingStrategy"/>
         </PersistenceOptions>
@@ -450,7 +462,7 @@
         for tables and CamelCaseToUpperUnderscoreColumnNamingStrategy for columns, example:
             IdentifierName1 -> IDENTIFIER_NAME1
     -->
- <PersistenceOptions allowLazyFetchForSingleValuedAssociations="true" maxColumnNameLength="255" maxTableColumnPrecision="255" maxTableColumnScale="255" maxTableColumnSize="255" maxTableNameLength="255">
+ <PersistenceOptions allowCascadeTypesOnInverseAssociations="false" allowLazyFetchForSingleValuedAssociations="true" maxColumnNameLength="255" maxTableColumnPrecision="255" maxTableColumnScale="255" maxTableColumnSize="255" maxTableNameLength="255">
   <TableNamingStrategy id="org.faktorips.devtools.model.CamelCaseToUpperUnderscoreTableNamingStrategy"/>
   <TableColumnNamingStrategy id="org.faktorips.devtools.model.CamelCaseToUpperUnderscoreColumnNamingStrategy"/>
  </PersistenceOptions>
