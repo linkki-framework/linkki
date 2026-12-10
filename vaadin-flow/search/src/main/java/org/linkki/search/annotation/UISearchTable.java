@@ -38,14 +38,13 @@ import org.linkki.core.binding.dispatcher.PropertyDispatcher;
 import org.linkki.core.binding.uicreation.LinkkiComponent;
 import org.linkki.core.binding.uicreation.LinkkiComponentDefinition;
 import org.linkki.core.binding.wrapper.ComponentWrapper;
-import org.linkki.core.binding.wrapper.WrapperType;
 import org.linkki.core.defaults.columnbased.aspects.ColumnBasedComponentFooterAspectDefinition;
 import org.linkki.core.defaults.columnbased.pmo.TableFooterPmo;
 import org.linkki.core.ui.creation.table.AbstractGridComponentWrapper;
 import org.linkki.core.ui.creation.table.GridComponentDefinition;
 import org.linkki.core.ui.creation.table.GridComponentWrapper;
 import org.linkki.core.ui.creation.table.GridLayoutDefinition;
-import org.linkki.core.ui.table.aspects.GridSelectionAspectDefinition;
+import org.linkki.core.ui.table.aspects.NoColumnWrapperSelectionAspectDefinition;
 import org.linkki.core.uicreation.ComponentDefinitionCreator;
 import org.linkki.core.uicreation.layout.LayoutDefinitionCreator;
 import org.linkki.core.uicreation.layout.LinkkiLayout;
@@ -54,6 +53,7 @@ import org.linkki.util.handler.Handler;
 
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.Grid.Column;
+import com.vaadin.flow.component.grid.Grid.SelectionMode;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.data.provider.ListDataProvider;
 
@@ -98,13 +98,7 @@ public @interface UISearchTable {
                     new TablePageLengthAspectDefinition(),
                     new TableItemsAspectDefinition(),
                     new TableFooterAspectDefinition(),
-                    new GridSelectionAspectDefinition() {
-
-                        @Override
-                        public boolean supports(WrapperType type) {
-                            return true;
-                        }
-                    });
+                    new NoColumnWrapperSelectionAspectDefinition(SelectionMode.SINGLE));
         }
     }
 

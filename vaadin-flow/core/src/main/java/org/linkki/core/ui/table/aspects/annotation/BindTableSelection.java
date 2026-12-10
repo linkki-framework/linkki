@@ -54,7 +54,7 @@ public @interface BindTableSelection {
      * <ul>
      * <li>ROW getSelection()</li>
      * <li>void setSelection(ROW)</li>
-     * <li>void onDoubleClick()</li>
+     * <li>void onDoubleClick() (optional)</li>
      * </ul>
      * </li>
      * <li>{@link com.vaadin.flow.component.grid.Grid.SelectionMode#MULTI} - for multi selection. requires:

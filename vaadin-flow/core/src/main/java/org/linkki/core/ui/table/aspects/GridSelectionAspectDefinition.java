@@ -105,7 +105,10 @@ public class GridSelectionAspectDefinition implements LinkkiAspectDefinition {
                 if (singleSelect.getOptionalValue().map(v -> !Objects.equals(v, clickedItem)).orElse(true)) {
                     propertyDispatcher.push(Aspect.of(SELECTION_ASPECT_NAME, e.getItem()));
                 }
-                propertyDispatcher.push(Aspect.of(DOUBLE_CLICK_ASPECT_NAME));
+                var doubleClickAspect = Aspect.<Void> of(DOUBLE_CLICK_ASPECT_NAME);
+                if (propertyDispatcher.isPushable(doubleClickAspect)) {
+                    propertyDispatcher.push(doubleClickAspect);
+                }
                 modelChanged.apply();
             }
         });

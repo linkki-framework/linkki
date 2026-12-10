@@ -160,9 +160,40 @@ Otherwise, the changes are shown with the next server roundtrip.
 If any thread local information such as authentication tokens are needed for fetching the items, they must be added to new threads when creating the `CompletableFuture`.
 ====
 
+[[ui-table-component-selection]]
+===== Row selection
+
+By default, the rows of a table created with `@UITableComponent` cannot be selected.
+The attribute `selectionMode` makes them selectable.
+The selection is bound to the property of the PMO that is named like the annotated method, followed by `Selection`.
+For the method `getRows()`, these are `getRowsSelection()` and `setRowsSelection(...)`.
+
+With `SelectionMode.SINGLE`, the method `rowsOnDoubleClick()` can be implemented additionally. It is called when a row is double-clicked.
+With `SelectionMode.MULTI`, the selection is a `Set` of rows.
+
+.Defining a table with a multi selection
+[source,java]
+----
+    @UITableComponent(position = 0, rowPmoClass = PersonRowPmo.class, selectionMode = SelectionMode.MULTI)
+    public List<PersonRowPmo> getRows() {
+        return itemSupplier.get();
+    }
+
+    public Set<PersonRowPmo> getRowsSelection() {
+        return selection;
+    }
+
+    public void setRowsSelection(Set<PersonRowPmo> selection) {
+        this.selection = selection;
+    }
+----
+
+The selection of the PMO is shown in the table with every update of the UI.
+
 [WARNING]
 ====
-`@UITableComponent` does not work with `@BindTableSelection` yet.
+The selection is not yet supported if the items are provided as `CompletableFuture`.
+An `IllegalStateException` is thrown when such a table is created.
 ====
 
 [[ui-simple-item-supplier]]
@@ -237,6 +268,8 @@ When implementing the `SelectableTablePmo` interface, it requires three methods:
 * `setSelection(ROW)`: sets the new selected row
 * `onDoubleClick()`: executes action when a double click is made on the selected row.
 It is safe to assume that `setSelection(ROW)` is already called.
+
+If `@BindTableSelection` is used without implementing the interface, the method `onDoubleClick()` is optional.
 
 When implementing the `MultiSelectableTablePmo` interface, it requires only two methods:
 

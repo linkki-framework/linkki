@@ -31,6 +31,7 @@ import org.linkki.core.binding.descriptor.aspect.Aspect;
 import org.linkki.core.binding.descriptor.aspect.LinkkiAspectDefinition;
 import org.linkki.core.binding.descriptor.aspect.annotation.AspectDefinitionCreator;
 import org.linkki.core.binding.descriptor.aspect.annotation.LinkkiAspect;
+import org.linkki.core.binding.descriptor.aspect.base.CompositeAspectDefinition;
 import org.linkki.core.binding.descriptor.property.annotation.BoundPropertyCreator;
 import org.linkki.core.binding.descriptor.property.annotation.LinkkiBoundProperty;
 import org.linkki.core.binding.dispatcher.staticvalue.StaticValueNlsService;
@@ -41,6 +42,7 @@ import org.linkki.core.ui.aspects.FutureAwareAspectDefinition;
 import org.linkki.core.ui.aspects.LabelAspectDefinition;
 import org.linkki.core.ui.creation.table.GridColumnWrapper;
 import org.linkki.core.ui.creation.table.GridComponentDefinition;
+import org.linkki.core.ui.table.aspects.NoColumnWrapperSelectionAspectDefinition;
 import org.linkki.core.ui.wrapper.NoLabelComponentWrapper;
 import org.linkki.core.uicreation.ComponentAnnotationReader;
 import org.linkki.core.uicreation.ComponentDefinitionCreator;
@@ -53,6 +55,7 @@ import org.linkki.util.BeanUtils;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.grid.Grid.SelectionMode;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.data.provider.ListDataProvider;
 
@@ -82,6 +85,26 @@ public @interface UITableComponent {
     // runtime.
     Class<?> rowPmoClass();
 
+    /**
+     * Defines whether and how the rows can be selected. The selection is read and written using
+     * the methods {@code get<Property>Selection()} and {@code set<Property>Selection(...)} of the
+     * PMO, for example {@code getRowsSelection()} for a table that is bound to
+     * {@code getRows()}.
+     * <p>
+     * The selection is not yet supported if the items are provided as {@link CompletableFuture}. An
+     * {@link IllegalStateException} is thrown when the table is bound in this case.
+     * <ul>
+     * <li>{@link SelectionMode#NONE} - the rows cannot be selected. Nothing else is required.</li>
+     * <li>{@link SelectionMode#SINGLE} - requires {@code ROW get<Property>Selection()},
+     * {@code void set<Property>Selection(ROW)}. If the PMO has the method
+     * {@code void <property>OnDoubleClick()}, for example {@code rowsOnDoubleClick()}, it is called
+     * on a double click.</li>
+     * <li>{@link SelectionMode#MULTI} - requires {@code Set<ROW> get<Property>Selection()} and
+     * {@code void set<Property>Selection(Set<ROW>)}.</li>
+     * </ul>
+     */
+    SelectionMode selectionMode() default SelectionMode.NONE;
+
     GridVariant[] variants() default {
             GridVariant.LUMO_WRAP_CELL_CONTENT,
             GridVariant.LUMO_COMPACT,
@@ -100,7 +123,9 @@ public @interface UITableComponent {
 
         @Override
         public LinkkiAspectDefinition create(UITableComponent annotation) {
-            return new GridItemsAspectDefinition();
+            return new CompositeAspectDefinition(
+                    new GridItemsAspectDefinition(),
+                    new NoColumnWrapperSelectionAspectDefinition(annotation.selectionMode()));
         }
     }
 

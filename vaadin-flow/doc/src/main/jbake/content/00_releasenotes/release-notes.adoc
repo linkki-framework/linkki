@@ -113,6 +113,15 @@
 
 === Version {vproject}
 
+==== Components, UI Annotations and Aspects
+
+// https://faktorzehn.atlassian.net/browse/LIN-5108
+* *Row selection in `@UITableComponent`* +
+The rows of tables created with `@UITableComponent` can now be selected using the new attribute `selectionMode`.
+The selection is bound to the methods `get<Property>Selection()` and `set<Property>Selection(...)` of the PMO.
+The selection is not yet supported if the items are provided as `CompletableFuture`.
+See <<ui-table-component-selection, Row selection>>.
+
 === Version 2.11.0-a20261209-01
 
 ==== Version Updates

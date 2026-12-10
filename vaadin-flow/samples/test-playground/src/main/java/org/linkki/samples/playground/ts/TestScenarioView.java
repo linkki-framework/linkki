@@ -156,6 +156,7 @@ import org.linkki.samples.playground.ts.table.collapsible.CollapsibleColumnTable
 import org.linkki.samples.playground.ts.table.columnwidth.ColumnWidthTablePmo;
 import org.linkki.samples.playground.ts.table.dynamicfields.DynamicFieldsSection;
 import org.linkki.samples.playground.ts.table.selection.SelectableTableSection;
+import org.linkki.samples.playground.ts.table.selection.SelectableUITableComponentPmo;
 import org.linkki.samples.playground.ts.treetable.TreeTableSection;
 import org.linkki.samples.playground.ui.PlaygroundAppLayout;
 
@@ -397,7 +398,8 @@ public class TestScenarioView extends Div implements HasUrlParameter<String> {
                                            return section;
                                        }).testCase(TC009, new TableWithEmptyLabelColumnPmo())
                                        .testCase(TC010, new SortableTablePmo())
-                                       .testCase(TC011, new UITableComponentPmo()).createTabSheet(),
+                                       .testCase(TC011, new UITableComponentPmo())
+                                       .testCase(TC012, new SelectableUITableComponentPmo()).createTabSheet(),
                                TestScenario.id(TS013).testCase(TC001, MessageTableSection::create)
                                        .testCase(TC002, FieldValidationPmo::createComponent)
                                        .testCase(TC003, ButtonValidationPmo::createComponent)
