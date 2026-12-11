@@ -142,17 +142,20 @@ With the strict mode of the link:https://vaadin.com/docs/next/flow/security/prot
 linkki was adapted accordingly, for example for the browser confirmation in `HasBrowserConfirmation` and the item styles of comboboxes.
 Projects that call `executeJs` with plain strings or use `LitRenderer.of` with a template string should check whether they need to be adjusted as well.
 * *Adjustment of paddings* +
-Paddings of labels are adjusted in this version to make them more consistent. While this is an improvement, it may result to changed wrapping behavior in layouts as certain elements now may take up less space.
+Paddings of labels are adjusted in this version to make them more consistent.
+While this is an improvement, it may result to changed wrapping behavior in layouts as certain elements now may take up less space.
 
 ==== Testing
 
 // https://faktorzehn.atlassian.net/browse/LIN-5115
 * *Vaadin Browserless as new dependency of `linkki-vaadin-flow-test`* +
-`linkki-vaadin-flow-test` now also brings the dependency to link:https://vaadin.com/docs/next/flow/testing/browserless[Vaadin Browserless] (`com.vaadin:browserless-test-shared`). This makes it possible to also use the functionalities of Vaadin Browserless.
+`linkki-vaadin-flow-test` now also brings the dependency to link:https://vaadin.com/docs/next/flow/testing/browserless[Vaadin Browserless] (`com.vaadin:browserless-test-shared`).
+This makes it possible to also use the functionalities of Vaadin Browserless.
 // https://faktorzehn.atlassian.net/browse/LIN-5115
-* [.api-change] *`KaribuUtils` deprecated in favor of `UiTestUtils`* +
-`KaribuUtils` in `linkki-vaadin-flow-test` is now deprecated, as UI tests are no longer based only on Karibu Testing.
-Its replacement `UiTestUtils` is located in the same package and provides exactly the same methods.
+* [.api-change]*`KaribuUtils` deprecated in favor of `UiTestUtils`* +
+`KaribuUtils` in `linkki-vaadin-flow-test` is now renamed to <<ui-test-utils, `UiTestUtils`>> as many of the functionalities do not require a setup using Karibu.
+The existing class `KaribuUtils` is deprecated.
+Its replacement <<ui-test-utils, `UiTestUtils`>> is located in the same package and provides exactly the same methods.
 The printed component tree of `getComponentTree` and `printComponentTree` changes slightly, e.g. it displays additional properties.
 Tests that compare the printed tree exactly may need to be adjusted.
 +
