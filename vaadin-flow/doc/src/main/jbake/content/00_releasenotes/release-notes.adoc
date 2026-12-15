@@ -113,6 +113,18 @@
 
 === Version {vproject}
 
+==== Version Updates
+
+The following versions have been updated:
+
+// Only track dependencies that are relevant for downstream projects
+[cols="a,a,a"]
+|===
+| Dependency                    | New version                                                                        | Previous version
+
+| Vaadin                        | 25.4.0 (link:https://github.com/vaadin/platform/releases/tag/25.4.0[Release Notes]) | 25.4.0-rc5
+|===
+
 === Version 2.11.0-rc01
 
 ==== Version Updates
