@@ -148,20 +148,26 @@ As a result, the spacing after radio button labels may change slightly.
 Alignment changes of required form items are mitigated in linkki.
 Custom stylings may need to be adjusted accordingly.
 * *JavaScript execution* +
-Vaadin 25.4 provides typed definitions (`@JsDefinition` with `JsInvokers` or `JsSnippets`) to execute JavaScript and to define Lit templates (see link:https://vaadin.com/docs/next/flow/component-internals/element-api/calling-javascript#declaring-javascript[Calling JavaScript from the Server]).
+Vaadin 25.4 provides typed definitions (`@JsDefinition` with `JsInvokers` or `JsSnippets`) to execute JavaScript and to define Lit templates (see link:https://vaadin.com/docs/v25/flow/component-internals/element-api/calling-javascript#declaring-javascript[Calling JavaScript from the Server]).
 These also work with a content security policy that forbids `unsafe-eval`.
-With the strict mode of the link:https://vaadin.com/docs/next/flow/security/protections/content-security-policy[Content Security Policy] enabled, `executeJs` with a string expression is no longer allowed.
+With the strict mode of the link:https://vaadin.com/docs/v25/flow/security/protections/content-security-policy[Content Security Policy] enabled, `executeJs` with a string expression is no longer allowed.
 linkki was adapted accordingly, for example for the browser confirmation in `HasBrowserConfirmation` and the item styles of comboboxes.
 Projects that call `executeJs` with plain strings or use `LitRenderer.of` with a template string should check whether they need to be adjusted as well.
 * *Adjustment of paddings* +
 Paddings of labels are adjusted in this version to make them more consistent.
 While this is an improvement, it may result to changed wrapping behavior in layouts as certain elements now may take up less space.
+* *Fewer transitive Spring dependencies* +
+`vaadin-spring` no longer brings Spring MVC, Spring WebSocket and Hibernate Validator transitively (see link:https://github.com/vaadin/platform/releases/tag/25.4.0[Vaadin release notes]).
+Projects that need these libraries need to add the missing ones explicitly.
+* *Node.js 26 as minimum version* +
+Vaadin 25.4 requires at least Node.js 26 (previously Node.js 24), with NPM 11.3 or PNPM 10.16 or newer.
+Build environments may need to be updated accordingly.
 
 ==== Testing
 
 // https://faktorzehn.atlassian.net/browse/LIN-5115
 * *Vaadin Browserless as new dependency of `linkki-vaadin-flow-test`* +
-`linkki-vaadin-flow-test` now also brings the dependency to link:https://vaadin.com/docs/next/flow/testing/browserless[Vaadin Browserless] (`com.vaadin:browserless-test-shared`).
+`linkki-vaadin-flow-test` now also brings the dependency to link:https://vaadin.com/docs/v25/flow/testing/browserless[Vaadin Browserless] (`com.vaadin:browserless-test-shared`).
 This makes it possible to also use the functionalities of Vaadin Browserless.
 // https://faktorzehn.atlassian.net/browse/LIN-5115
 * [.api-change]*`KaribuUtils` deprecated in favor of `UiTestUtils`* +
