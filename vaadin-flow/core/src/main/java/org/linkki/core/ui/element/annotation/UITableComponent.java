@@ -199,15 +199,17 @@ public @interface UITableComponent {
                     .<Component, NoLabelComponentWrapper>createUiElement(method, row, bindingContext,
                             NoLabelComponentWrapper::new)
                     .getComponent());
-            column.setHeader(getHeaderText(rowPmoClass, method));
+            var headerText = getHeaderText(rowPmoClass, method);
+            if (!headerText.isEmpty()) {
+                column.setHeader(headerText);
+            }
             column.setResizable(true);
             return column;
         }
 
         private String getHeaderText(Class<?> pmoRow, Method method) {
             return StaticValueNlsService.getInstance().getString(pmoRow, BeanUtils.getPropertyName(method),
-                    LabelAspectDefinition.NAME,
-                    LinkkiAspectDefinition.DERIVED_BY_LINKKI);
+                    LabelAspectDefinition.NAME, "");
         }
     }
 

@@ -290,6 +290,54 @@ class UITableComponentIntegrationTest {
         assertThat(columns).isNotEmpty().allMatch(Grid.Column::isResizable);
     }
 
+    @Test
+    void testCreateGrid_NoHeaderRow_WithoutLabelAndWithoutProperty() throws NoSuchMethodException {
+        var grid = createGrid("getRowsWithoutLabel");
+
+        assertThat(grid.getColumns()).hasSize(1);
+        assertThat(grid.getHeaderRows()).isEmpty();
+        assertThat(grid.getColumnByKey("unlabeledColumn").getHeaderText()).isNullOrEmpty();
+    }
+
+    @Test
+    void testCreateGrid_NoHeaderRow_WithEmptyLabelProperty() throws NoSuchMethodException {
+        var grid = createGrid("getRowsWithEmptyLabelProperty");
+
+        assertThat(grid.getColumns()).hasSize(1);
+        assertThat(grid.getHeaderRows()).isEmpty();
+    }
+
+    @Test
+    void testCreateGrid_HeaderFromProperty() throws NoSuchMethodException {
+        var grid = createGrid("getRowsWithLabelProperty");
+
+        assertThat(grid.getColumnByKey("propertyColumn").getHeaderText()).isEqualTo("Header from property");
+    }
+
+    @Test
+    void testCreateGrid_HeaderFromAnnotation() throws NoSuchMethodException {
+        var grid = createGrid("getRows");
+
+        assertThat(grid.getColumnByKey("annotatedColumn").getHeaderText()).isEqualTo("Header from annotation");
+    }
+
+    @Test
+    void testCreateGrid_HeaderDerivedFromPropertyName_ForAutoLabel() throws NoSuchMethodException {
+        var grid = createGrid("getRowsWithAutoLabel");
+
+        assertThat(grid.getColumnByKey("autoLabeledColumn").getHeaderText()).isEqualTo("AutoLabeledColumn");
+    }
+
+    @SuppressWarnings("unchecked")
+    private Grid<Object> createGrid(String methodName) throws NoSuchMethodException {
+        var method = HeaderTestTablePmo.class.getMethod(methodName);
+        var wrapper = UiCreator.<Component, NoLabelComponentWrapper> createUiElement(method,
+                                                                                     new HeaderTestTablePmo(),
+                                                                                     bindingContext,
+                                                                                     NoLabelComponentWrapper::new);
+        return (Grid<Object>)wrapper.getComponent();
+    }
+
     @UIVerticalLayout
     public static class TestTableLayoutPmo {
 
@@ -358,6 +406,78 @@ class UITableComponentIntegrationTest {
         @UILabel(position = 10, label = "Just a default test column")
         public String getDefaultColumn() {
             return "default";
+        }
+    }
+
+    public static class HeaderTestTablePmo {
+
+        @UITableComponent(position = 10, rowPmoClass = AnnotatedLabelRowPmo.class)
+        public List<AnnotatedLabelRowPmo> getRows() {
+            return List.of(new AnnotatedLabelRowPmo());
+        }
+
+        @UITableComponent(position = 20, rowPmoClass = UnlabeledRowPmo.class)
+        public List<UnlabeledRowPmo> getRowsWithoutLabel() {
+            return List.of(new UnlabeledRowPmo());
+        }
+
+        @UITableComponent(position = 30, rowPmoClass = EmptyLabelPropertyRowPmo.class)
+        public List<EmptyLabelPropertyRowPmo> getRowsWithEmptyLabelProperty() {
+            return List.of(new EmptyLabelPropertyRowPmo());
+        }
+
+        @UITableComponent(position = 40, rowPmoClass = LabelPropertyRowPmo.class)
+        public List<LabelPropertyRowPmo> getRowsWithLabelProperty() {
+            return List.of(new LabelPropertyRowPmo());
+        }
+
+        @UITableComponent(position = 50, rowPmoClass = AutoLabelRowPmo.class)
+        public List<AutoLabelRowPmo> getRowsWithAutoLabel() {
+            return List.of(new AutoLabelRowPmo());
+        }
+    }
+
+    public static class AnnotatedLabelRowPmo {
+
+        @UILabel(position = 10, label = "Header from annotation")
+        public String getAnnotatedColumn() {
+            return "value";
+        }
+    }
+
+    public static class UnlabeledRowPmo {
+
+        @UILabel(position = 10)
+        public String getUnlabeledColumn() {
+            return "value";
+        }
+    }
+
+    public static class EmptyLabelPropertyRowPmo {
+
+        @UILabel(position = 10)
+        public String getEmptyLabelColumn() {
+            return "value";
+        }
+    }
+
+    public static class LabelPropertyRowPmo {
+
+        @UILabel(position = 10)
+        public String getPropertyColumn() {
+            return "value";
+        }
+    }
+
+    public static class AutoLabelRowPmo {
+
+        @UITextField(position = 10)
+        public String getAutoLabeledColumn() {
+            return "value";
+        }
+
+        public void setAutoLabeledColumn(@SuppressWarnings("unused") String value) {
+            // read-only in this test
         }
     }
 

@@ -125,6 +125,15 @@ The following versions have been updated:
 | Vaadin                        | 25.4.0 (link:https://github.com/vaadin/platform/releases/tag/25.4.0[Release Notes]) | 25.4.0-rc5
 |===
 
+==== Bugfixes
+
+// https://faktorzehn.atlassian.net/browse/LIN-4947
+* *Column headers of `@UITableComponent`* +
+Columns of tables created with `@UITableComponent` no longer show the text `derived.by.linkki` as header if no label is defined.
+A column without a label now has no header, and a table in which no column has a label has no header row at all.
+The same applies if the label is explicitly defined as an empty string in the properties file.
+See <<ui-row-pmo, Definition of the table structure with a row PMO>>.
+
 === Version 2.11.0-rc01
 
 ==== Version Updates

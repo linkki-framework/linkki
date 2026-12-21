@@ -34,6 +34,12 @@ include::{source-dir}/org/linkki/samples/playground/binding/pmo/ContactRowPmo.ja
 Every PMO property specifies the setup of the column as well as the concrete field inside the table's cell.
 Next to all aspects that are provided by `@UITableColumn` it takes the label from the field definition.
 
+The header of a column is the label of the corresponding property.
+It is defined in the annotation of the property or in the <<nls-properties, properties file>> using the key `<RowPmoClass>_<property>_label`.
+If no label is defined, the column has no header.
+If none of the columns has a header, the table has no header row.
+This is also the case if the label is defined as an empty string in the properties file.
+
 IMPORTANT: The properties of a table column are described using the properties in the row PMO.
 But these properties cannot be bound to any specific row PMO instance (there might be none if the table is empty or many if there are multiple rows).
 Hence, all bindings are directed to the row PMO class.
